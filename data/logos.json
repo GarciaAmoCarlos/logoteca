@@ -42,5 +42,34 @@
     ],
     "notas": "Original: BBC Logo 2021.svg en Wikimedia Commons, según la ficha del pack. La versión blanca es derivada (logo de una tinta). El SVG del pack de la base es una copia retocada del original (INVENTARIO, sección 2); hay que contrastarlo con el original cuando el entorno tenga acceso a Wikimedia.",
     "actualizado": "2026-12-15"
+  },
+  {
+    "id": "europa-fm",
+    "nombre": "Europa FM",
+    "alias": [],
+    "dominio": "europafm.com",
+    "matriz": "atresmedia",
+    "roles": [
+      "medio"
+    ],
+    "sector": "Radio y audio",
+    "pais": "ES",
+    "estado": "revision",
+    "variantes": [
+      {
+        "fichero": "logos/europa-fm/europa-fm--logo-color.svg",
+        "tipo": "logo",
+        "color": "color",
+        "fondo": "ambos",
+        "origen": "oficial",
+        "fuente": "base_carlos",
+        "fuente_url": null,
+        "proporcion": 4.668,
+        "bytes": 1672,
+        "original": "inbox/base-carlos/Logos/zip-oficiales-radio/Radio/europa-fm/svg/europa-fm_color-sobre-claro.svg"
+      }
+    ],
+    "notas": "Original: Europa FM 2022 logo.svg en Wikimedia Commons, según la ficha. Degradado: no admite versión blanca derivada; la versión en color se ve bien sobre oscuro. Si existe una blanca oficial, está en el kit de prensa de Atresmedia. El SVG del pack de la base es una copia retocada del original (INVENTARIO, sección 2); hay que contrastarlo con el original cuando el entorno tenga acceso a Wikimedia.",
+    "actualizado": "2026-12-15"
   }
 ]
