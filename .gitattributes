@@ -1,0 +1,2 @@
+# El material en bruto se guarda byte a byte, sin conversión de finales de línea.
+inbox/** -text
