@@ -453,6 +453,50 @@
     "actualizado": "2026-12-15"
   },
   {
+    "id": "smartclip",
+    "nombre": "Smartclip",
+    "alias": [
+      "smartclip"
+    ],
+    "dominio": "smartclip.tv",
+    "matriz": "atresmedia",
+    "roles": [
+      "plataforma"
+    ],
+    "sector": "Publicidad y AdTech",
+    "pais": "ES",
+    "estado": "revision",
+    "variantes": [
+      {
+        "fichero": "logos/smartclip/smartclip--logo-blanco.svg",
+        "tipo": "logo",
+        "color": "blanco",
+        "fondo": "oscuro",
+        "origen": "oficial",
+        "fuente": "web_oficial",
+        "fuente_url": "https://smartclip.tv/",
+        "original": "inbox/smartclip/smartclip-tv-web-cabecera-blanco.svg",
+        "proporcion": 4.099,
+        "bytes": 2537
+      },
+      {
+        "fichero": "logos/smartclip/smartclip--logo-negro.svg",
+        "tipo": "logo",
+        "color": "negro",
+        "fondo": "claro",
+        "origen": "derivada",
+        "fuente": "web_oficial",
+        "fuente_url": "https://smartclip.tv/",
+        "original": "inbox/smartclip/smartclip-tv-web-cabecera-blanco.svg",
+        "derivada_de": "logos/smartclip/smartclip--logo-blanco.svg",
+        "proporcion": 4.099,
+        "bytes": 2525
+      }
+    ],
+    "notas": "Vector blanco de la cabecera de smartclip.tv, mismo dibujo que los PNG de la base. La negra es derivada (una tinta). La versión roja oficial solo está en PNG en la base: falta su vector. Dudas: rol y dominio (smartclip.tv es la web del grupo; confirmar si Smartclip Spain usa otro).",
+    "actualizado": "2026-12-15"
+  },
+  {
     "id": "teads",
     "nombre": "Teads",
     "alias": [],
