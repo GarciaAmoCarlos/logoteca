@@ -378,6 +378,50 @@
     "actualizado": "2026-12-15"
   },
   {
+    "id": "santalucia",
+    "nombre": "Santalucía",
+    "alias": [
+      "Santalucía Seguros",
+      "Santa Lucía"
+    ],
+    "dominio": "santalucia.es",
+    "matriz": null,
+    "roles": [
+      "anunciante"
+    ],
+    "sector": "Finanzas y seguros",
+    "pais": "ES",
+    "estado": "revision",
+    "variantes": [
+      {
+        "fichero": "logos/santalucia/santalucia--logo-color.svg",
+        "tipo": "logo",
+        "color": "color",
+        "fondo": "claro",
+        "origen": "oficial",
+        "fuente": "web_oficial",
+        "fuente_url": "https://www.santalucia.es/",
+        "original": "inbox/santalucia/sl-logo-web.svg",
+        "proporcion": 4.435,
+        "bytes": 8520
+      },
+      {
+        "fichero": "logos/santalucia/santalucia--logo-blanco.svg",
+        "tipo": "logo",
+        "color": "blanco",
+        "fondo": "oscuro",
+        "origen": "oficial",
+        "fuente": "web_oficial",
+        "fuente_url": "https://www.santalucia.es/",
+        "original": "inbox/santalucia/santalucia-seguros-logo-csc-web.svg",
+        "proporcion": 4.368,
+        "bytes": 8688
+      }
+    ],
+    "notas": "Las dos versiones salen de santalucia.es: color en la cabecera y blanca en el pie.",
+    "actualizado": "2026-12-15"
+  },
+  {
     "id": "teads",
     "nombre": "Teads",
     "alias": [],
