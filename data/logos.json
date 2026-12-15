@@ -160,6 +160,37 @@
     "actualizado": "2026-12-15"
   },
   {
+    "id": "el-pais",
+    "nombre": "El País",
+    "alias": [
+      "EL PAÍS"
+    ],
+    "dominio": "elpais.com",
+    "matriz": "prisa",
+    "roles": [
+      "medio"
+    ],
+    "sector": "Prensa y noticias digitales",
+    "pais": "ES",
+    "estado": "revision",
+    "variantes": [
+      {
+        "fichero": "logos/el-pais/el-pais--logo-color.svg",
+        "tipo": "logo",
+        "color": "color",
+        "fondo": "claro",
+        "origen": "oficial",
+        "fuente": "wikimedia",
+        "fuente_url": "https://commons.wikimedia.org/wiki/File:El_Pais_logo_2007.svg",
+        "original": "inbox/el-pais/El_Pais_logo_2007.svg",
+        "proporcion": 4.324,
+        "bytes": 1821
+      }
+    ],
+    "notas": "Original de Commons (El_Pais_logo_2007.svg, versión 2020). Dos colores (texto #212020 y tilde azul): no se deriva la versión para oscuro. El pack de la base traía una oscura recoloreada, que no se usa.",
+    "actualizado": "2026-12-15"
+  },
+  {
     "id": "endesa",
     "nombre": "Endesa",
     "alias": [],
@@ -406,6 +437,22 @@
       }
     ],
     "notas": "Original: Onda Cero logo.svg en Wikimedia Commons, según la ficha. Multicolor con máscara: no se deriva. El pack de la base trae una versión invertida hecha por recoloreado, que no se usa. La versión en color, con su placa blanca, se ve bien sobre oscuro. El SVG del pack de la base es una copia retocada del original (INVENTARIO, sección 2); hay que contrastarlo con el original cuando el entorno tenga acceso a Wikimedia.",
+    "actualizado": "2026-12-15"
+  },
+  {
+    "id": "performance-tv",
+    "nombre": "Performance TV",
+    "alias": [],
+    "dominio": null,
+    "matriz": "smartclip",
+    "roles": [
+      "plataforma"
+    ],
+    "sector": "Publicidad y AdTech",
+    "pais": "ES",
+    "estado": "sin_fuente",
+    "variantes": [],
+    "notas": "Sin fuente oficial vectorial. Lo de la base son reconstrucciones desde PNG (LEEME.txt) y no pueden entrar. Hace falta el máster vectorial del equipo de marca de Smartclip.",
     "actualizado": "2026-12-15"
   },
   {
