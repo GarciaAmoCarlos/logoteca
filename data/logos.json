@@ -269,14 +269,14 @@
         "color": "color",
         "fondo": "ambos",
         "origen": "oficial",
-        "fuente": "base_carlos",
-        "fuente_url": null,
+        "fuente": "wikimedia",
+        "fuente_url": "https://commons.wikimedia.org/wiki/File:Europa_FM_2022_logo.svg",
         "proporcion": 4.668,
         "bytes": 1672,
         "original": "inbox/base-carlos/Logos/zip-oficiales-radio/Radio/europa-fm/svg/europa-fm_color-sobre-claro.svg"
       }
     ],
-    "notas": "Original: Europa FM 2022 logo.svg en Wikimedia Commons, según la ficha. Degradado: no admite versión blanca derivada; la versión en color se ve bien sobre oscuro. Si existe una blanca oficial, está en el kit de prensa de Atresmedia. El SVG del pack de la base es una copia retocada del original (INVENTARIO, sección 2); hay que contrastarlo con el original cuando el entorno tenga acceso a Wikimedia.",
+    "notas": "Original: Europa FM 2022 logo.svg en Wikimedia Commons, según la ficha. Degradado: no admite versión blanca derivada; la versión en color se ve bien sobre oscuro. Si existe una blanca oficial, está en el kit de prensa de Atresmedia. Contrastado el 15-dic con Commons: el fichero de la base es byte a byte el original (mismo SHA-1), así que la fuente es Wikimedia.",
     "actualizado": "2026-12-15"
   },
   {
@@ -524,14 +524,14 @@
         "color": "color",
         "fondo": "ambos",
         "origen": "oficial",
-        "fuente": "base_carlos",
-        "fuente_url": null,
+        "fuente": "wikimedia",
+        "fuente_url": "https://commons.wikimedia.org/wiki/File:Onda_Cero_logo.svg",
         "proporcion": 1.292,
         "bytes": 5797,
         "original": "inbox/base-carlos/Logos/zip-oficiales-radio/Radio/onda-cero/svg/onda-cero_color-sobre-claro.svg"
       }
     ],
-    "notas": "Original: Onda Cero logo.svg en Wikimedia Commons, según la ficha. Multicolor con máscara: no se deriva. El pack de la base trae una versión invertida hecha por recoloreado, que no se usa. La versión en color, con su placa blanca, se ve bien sobre oscuro. El SVG del pack de la base es una copia retocada del original (INVENTARIO, sección 2); hay que contrastarlo con el original cuando el entorno tenga acceso a Wikimedia.",
+    "notas": "Original: Onda Cero logo.svg en Wikimedia Commons, según la ficha. Multicolor con máscara: no se deriva. El pack de la base trae una versión invertida hecha por recoloreado, que no se usa. La versión en color, con su placa blanca, se ve bien sobre oscuro. Contrastado el 15-dic con Commons: el fichero de la base es byte a byte el original (mismo SHA-1), así que la fuente es Wikimedia.",
     "actualizado": "2026-12-15"
   },
   {
