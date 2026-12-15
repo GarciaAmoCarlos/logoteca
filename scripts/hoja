@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Hoja de contacto de un lote (SPEC, sección 5, paso 6).
+
+Uso:
+  scripts/hoja SALIDA.png [ID ...]     sin ids, todas las marcas del manifiesto
+
+Una fila por variante: grande sobre blanco y sobre #111111, y a 24 px de alto sobre los dos
+fondos. Si la variante declara 'original', se pinta a la izquierda para comparar.
+Con estado, origen y fuente en la etiqueta.
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from comun import RAIZ, ErrorLogo, cargar_manifiesto, renderizar  # noqa: E402
+from PIL import Image, ImageDraw, ImageFont  # noqa: E402
+
+CLARO, OSCURO = (255, 255, 255), (17, 17, 17)
+ALTO_GRANDE, ANCHO_GRANDE = 120, 360
+ALTO_PEQ = 24
+PAD = 16
+ANCHO_ETIQUETA = 300
+FUENTE = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+FUENTE_B = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+
+def fuente(tam: int, negrita: bool = False):
+    try:
+        return ImageFont.truetype(FUENTE_B if negrita else FUENTE, tam)
+    except OSError:
+        return ImageFont.load_default()
+
+
+def ajustar(img: Image.Image, ancho: int, alto: int) -> Image.Image:
+    img = img.copy()
+    img.thumbnail((ancho, alto), Image.LANCZOS)
+    return img
+
+
+def pintar(ruta: Path, alto: int, ancho_max: int) -> Image.Image:
+    if ruta.suffix.lower() == ".svg":
+        # Se pinta a la altura pedida; si sale demasiado ancho, se pinta por ancho.
+        img = renderizar(ruta.read_bytes(), alto=alto)
+        if img.width > ancho_max:
+            img = renderizar(ruta.read_bytes(), ancho=ancho_max)
+        return img
+    return ajustar(Image.open(ruta).convert("RGBA"), ancho_max, alto)
+
+
+def celda(img: Image.Image | None, ancho: int, alto: int, fondo, texto: str | None = None) -> Image.Image:
+    c = Image.new("RGB", (ancho, alto), fondo)
+    if img is not None:
+        c.paste(img, ((ancho - img.width) // 2, (alto - img.height) // 2), img)
+    elif texto:
+        d = ImageDraw.Draw(c)
+        d.text((10, alto // 2 - 8), texto, fill=(150, 150, 150), font=fuente(13))
+    return c
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Hoja de contacto de la Logoteca.")
+    ap.add_argument("salida", type=Path)
+    ap.add_argument("ids", nargs="*")
+    a = ap.parse_args()
+
+    marcas = cargar_manifiesto()
+    if a.ids:
+        por_id = {m["id"]: m for m in marcas}
+        faltan = [i for i in a.ids if i not in por_id]
+        if faltan:
+            print(f"ERROR no están en el manifiesto: {', '.join(faltan)}", file=sys.stderr)
+            return 1
+        marcas = [por_id[i] for i in a.ids]
+
+    W_G = ANCHO_GRANDE + 2 * PAD
+    H_G = ALTO_GRANDE + 2 * PAD
+    W_P = 160
+    columnas = [("Original", W_G), ("Sobre blanco", W_G), ("Sobre #111111", W_G), ("24 px blanco", W_P), ("24 px #111111", W_P)]
+    ancho_total = ANCHO_ETIQUETA + sum(w for _, w in columnas)
+    filas: list[Image.Image] = []
+
+    cab = Image.new("RGB", (ancho_total, 36), (235, 235, 235))
+    d = ImageDraw.Draw(cab)
+    x = ANCHO_ETIQUETA
+    d.text((PAD, 10), "Variante", fill=(0, 0, 0), font=fuente(14, True))
+    for nombre, w in columnas:
+        d.text((x + PAD, 10), nombre, fill=(0, 0, 0), font=fuente(14, True))
+        x += w
+    filas.append(cab)
+
+    errores = 0
+    for m in marcas:
+        for v in m.get("variantes", []):
+            fila = Image.new("RGB", (ancho_total, H_G), (250, 250, 250))
+            d = ImageDraw.Draw(fila)
+            ruta = RAIZ / v["fichero"]
+            d.text((PAD, PAD), m["nombre"], fill=(0, 0, 0), font=fuente(15, True))
+            lineas = [
+                Path(v["fichero"]).name,
+                f"fondo {v['fondo']} · {v['origen']}" + (" · placa" if v.get("placa") else ""),
+                f"fuente {v['fuente']} · {m['estado']}",
+                f"{v['bytes']} bytes · proporción {v['proporcion']}",
+            ]
+            for i, t in enumerate(lineas):
+                d.text((PAD, PAD + 24 + i * 18), t, fill=(70, 70, 70), font=fuente(12))
+            x = ANCHO_ETIQUETA
+            try:
+                orig = None
+                if v.get("original"):
+                    ro = RAIZ / v["original"]
+                    # El original se pinta sobre el fondo para el que se hizo.
+                    base = next((x for x in m["variantes"] if x["fichero"] == v.get("derivada_de")), v)
+                    fondo_o = OSCURO if base["fondo"] == "oscuro" else CLARO
+                    orig = celda(pintar(ro, ALTO_GRANDE, ANCHO_GRANDE), W_G, H_G, fondo_o)
+                fila.paste(orig or celda(None, W_G, H_G, (240, 240, 240), "sin original"), (x, 0)); x += W_G
+                grande = pintar(ruta, ALTO_GRANDE, ANCHO_GRANDE)
+                fila.paste(celda(grande, W_G, H_G, CLARO), (x, 0)); x += W_G
+                fila.paste(celda(grande, W_G, H_G, OSCURO), (x, 0)); x += W_G
+                peq = pintar(ruta, ALTO_PEQ, W_P - 2 * PAD)
+                fila.paste(celda(peq, W_P, H_G, CLARO), (x, 0)); x += W_P
+                fila.paste(celda(peq, W_P, H_G, OSCURO), (x, 0)); x += W_P
+            except (ErrorLogo, OSError) as e:
+                errores += 1
+                d.text((x + PAD, PAD), f"ERROR: {e}"[:120], fill=(200, 0, 0), font=fuente(13))
+            d.line([(0, H_G - 1), (ancho_total, H_G - 1)], fill=(210, 210, 210))
+            filas.append(fila)
+
+    hoja = Image.new("RGB", (ancho_total, sum(f.height for f in filas)), (255, 255, 255))
+    y = 0
+    for f in filas:
+        hoja.paste(f, (0, y))
+        y += f.height
+    a.salida.parent.mkdir(parents=True, exist_ok=True)
+    hoja.save(a.salida)
+    print(f"OK {a.salida} · {len(filas) - 1} variantes" + (f" · {errores} con error" if errores else ""))
+    return 1 if errores else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""Valida el manifiesto y los SVG de la Logoteca (SPEC, sección 6).
+
+Uso:
+  scripts/validar                  todas las marcas
+  scripts/validar ID [ID ...]      solo esas marcas (el manifiesto se valida entero igualmente)
+  scripts/validar --medidas        además reescribe 'bytes' y 'proporcion' en el manifiesto
+
+Sale con código 1 si hay algún ERROR. Los AVISOS no hacen fallar.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from comun import (  # noqa: E402
+    ESQUEMA, MANIFIESTO, NOMBRE_FICHERO, NS_PERMITIDOS, RAIZ, ErrorLogo, cargar_manifiesto,
+    guardar_manifiesto, leer_svg, local, longitud, ns, proporcion_contraste, rectangulo_fondo, viewbox,
+)
+
+LIMITE_BYTES = 50 * 1024
+CONTRASTE_MIN = 0.6  # fracción del contorno del logo con contraste >= 3:1 frente al fondo
+METADATOS_TAGS = {"metadata", "title", "desc"}
+
+
+class Informe:
+    def __init__(self) -> None:
+        self.errores: list[str] = []
+        self.avisos: list[str] = []
+
+    def error(self, donde: str, msg: str) -> None:
+        self.errores.append(f"ERROR {donde}: {msg}")
+
+    def aviso(self, donde: str, msg: str) -> None:
+        self.avisos.append(f"AVISO {donde}: {msg}")
+
+
+def validar_esquema(marcas, inf: Informe) -> None:
+    try:
+        import jsonschema
+    except ImportError:
+        inf.error("entorno", "falta jsonschema (ejecuta scripts/instalar.sh)")
+        return
+    esquema = json.loads(ESQUEMA.read_text(encoding="utf-8"))
+    v = jsonschema.Draft202012Validator(esquema, format_checker=jsonschema.FormatChecker())
+    for e in sorted(v.iter_errors(marcas), key=lambda e: list(e.absolute_path)):
+        ruta = list(e.absolute_path)
+        donde = "manifiesto"
+        if ruta and isinstance(ruta[0], int) and ruta[0] < len(marcas):
+            donde = f"manifiesto[{marcas[ruta[0]].get('id', ruta[0])}]"
+        inf.error(donde, f"{'/'.join(map(str, ruta[1:])) or '(marca)'}: {e.message}")
+
+
+def validar_coherencia(marcas, inf: Informe) -> None:
+    ids = [m.get("id") for m in marcas]
+    for i in {i for i in ids if ids.count(i) > 1}:
+        inf.error(f"manifiesto[{i}]", "id repetido")
+    conjunto = set(ids)
+    vistos: set[str] = set()
+    for m in marcas:
+        mid = m.get("id")
+        if m.get("matriz") and m["matriz"] not in conjunto:
+            inf.aviso(f"manifiesto[{mid}]", f"la matriz '{m['matriz']}' aún no está en el catálogo")
+        if m.get("matriz") == mid:
+            inf.error(f"manifiesto[{mid}]", "una marca no puede ser su propia matriz")
+        ficheros = [v.get("fichero") for v in m.get("variantes", [])]
+        for v in m.get("variantes", []):
+            f = v.get("fichero", "")
+            donde = f
+            if f in vistos:
+                inf.error(donde, "aparece más de una vez en el manifiesto")
+            vistos.add(f)
+            mm = NOMBRE_FICHERO.match(Path(f).name)
+            if not mm or Path(f).parent.name != mid or mm.group("id") != mid:
+                inf.error(donde, f"el fichero no sigue logos/{mid}/{mid}--<tipo>-<color>.svg")
+            elif (mm.group("tipo"), mm.group("color")) != (v.get("tipo"), v.get("color")):
+                inf.error(donde, "tipo o color del manifiesto no coinciden con el nombre del fichero")
+            if not (RAIZ / f).is_file():
+                inf.error(donde, "el manifiesto apunta a un fichero que no existe")
+            if v.get("origen") == "derivada":
+                base = v.get("derivada_de")
+                if base and base not in ficheros:
+                    inf.error(donde, f"derivada_de apunta a {base}, que no es variante de esta marca")
+                origen_base = next((x.get("origen") for x in m["variantes"] if x.get("fichero") == base), None)
+                if base and origen_base != "oficial":
+                    inf.error(donde, "una derivada debe salir de una variante oficial")
+            if v.get("original") and not (RAIZ / v["original"]).is_file():
+                inf.error(donde, f"el original {v['original']} no existe")
+        if m.get("estado") in ("revision", "aprobado") and not m.get("variantes"):
+            inf.error(f"manifiesto[{mid}]", f"estado {m['estado']} sin variantes")
+        fondos = {v.get("fondo") for v in m.get("variantes", [])}
+        if m.get("variantes") and not ({"claro", "ambos"} & fondos and {"oscuro", "ambos"} & fondos):
+            falta = "oscuro" if ({"claro", "ambos"} & fondos) else "claro"
+            inf.aviso(f"manifiesto[{mid}]", f"falta variante para fondo {falta}")
+    # Ficheros en logos/ que no están en el manifiesto.
+    for svg in sorted((RAIZ / "logos").glob("**/*")):
+        if svg.is_file() and svg.name != ".gitkeep":
+            rel = svg.relative_to(RAIZ).as_posix()
+            if rel not in vistos:
+                inf.error(rel, "no aparece en el manifiesto")
+
+
+def validar_svg(ruta: Path, marca: str, variante: dict, inf: Informe, medidas: bool) -> None:
+    donde = ruta.relative_to(RAIZ).as_posix()
+    crudo = ruta.read_bytes()
+    texto = crudo.decode("utf-8", errors="replace")
+    try:
+        raiz = leer_svg(ruta).getroot()
+    except ErrorLogo as e:
+        inf.error(donde, str(e))
+        return
+
+    # No es vector real o tiene texto sin trazar.
+    if "data:image" in texto:
+        inf.error(donde, "contiene data:image (raster incrustado)")
+    for el in raiz.iter():
+        if not isinstance(el.tag, str):
+            if isinstance(el, etree_comment_types()):
+                inf.error(donde, "contiene comentarios (suelen ser metadatos de editor)")
+            continue
+        t = local(el.tag)
+        if t in ("image", "text", "foreignObject"):
+            inf.error(donde, f"contiene <{t}>")
+        if t == "script":
+            inf.error(donde, "contiene <script>")
+        if t in METADATOS_TAGS:
+            inf.error(donde, f"contiene <{t}> (metadatos)")
+        if t == "style":
+            inf.error(donde, "contiene <style>: las clases chocan al incrustar varios SVG")
+        if ns(el.tag) not in NS_PERMITIDOS:
+            inf.error(donde, f"elemento de editor <{el.tag}>")
+        for a, v in el.attrib.items():
+            if ns(a) not in (None, *NS_PERMITIDOS):
+                inf.error(donde, f"atributo de editor {a}")
+            if a.startswith("data-") or a == "class":
+                inf.error(donde, f"atributo {a} (metadato o clase de editor)")
+            if a.startswith("on"):
+                inf.error(donde, f"atributo de script {a}")
+            if local(a) == "href" and not v.startswith("#"):
+                inf.error(donde, f"referencia externa {v[:60]}")
+            for ref in re.findall(r"url\(\s*['\"]?([^)'\"]+)", v):
+                if not ref.startswith("#"):
+                    inf.error(donde, f"referencia externa url({ref[:60]})")
+            if a == "id" and not v.startswith(marca + "-"):
+                inf.error(donde, f"id '{v}' sin el prefijo '{marca}-'")
+    for a in ("width", "height"):
+        if a in raiz.attrib:
+            inf.error(donde, f"tiene {a} fijo")
+    vb = viewbox(raiz)
+    if vb is None:
+        inf.error(donde, "no tiene viewBox válido")
+        return
+    if rectangulo_fondo(raiz) is not None and not variante.get("placa"):
+        inf.error(donde, "tiene un rectángulo de fondo a canvas completo (si es la placa oficial, marca placa: true)")
+
+    # Medidas del manifiesto.
+    proporcion = round(vb[2] / vb[3], 3)
+    if medidas:
+        variante["bytes"], variante["proporcion"] = len(crudo), proporcion
+    else:
+        if variante.get("bytes") != len(crudo):
+            inf.error(donde, f"bytes del manifiesto ({variante.get('bytes')}) no coincide con el fichero ({len(crudo)}); usa --medidas")
+        if variante.get("proporcion") != proporcion:
+            inf.error(donde, f"proporción del manifiesto ({variante.get('proporcion')}) no coincide ({proporcion}); usa --medidas")
+
+    # Avisos.
+    if len(crudo) > LIMITE_BYTES:
+        inf.aviso(donde, f"pesa {len(crudo) // 1024} KB (más de 50 KB)")
+    # Solo se mide sobre oscuro, como pide la SPEC: es donde fallan los logos pensados para claro.
+    fondos = ["#111111"] if variante.get("fondo") in ("oscuro", "ambos") else []
+    for fondo in fondos:
+        try:
+            p = proporcion_contraste(crudo, fondo)
+        except ErrorLogo as e:
+            inf.error(donde, str(e))
+            break
+        if p < CONTRASTE_MIN:
+            inf.aviso(donde, f"poco contraste sobre {fondo}: solo el {p:.0%} del contorno llega a 3:1")
+
+
+def etree_comment_types():
+    from lxml import etree
+    return (etree._Comment, etree._ProcessingInstruction)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Valida el manifiesto y los SVG de la Logoteca.")
+    ap.add_argument("ids", nargs="*")
+    ap.add_argument("--medidas", action="store_true", help="reescribe bytes y proporcion en el manifiesto")
+    a = ap.parse_args()
+
+    inf = Informe()
+    if not MANIFIESTO.exists():
+        print("ERROR no existe data/logos.json")
+        return 1
+    try:
+        marcas = cargar_manifiesto()
+    except json.JSONDecodeError as e:
+        print(f"ERROR data/logos.json no es JSON válido: {e}")
+        return 1
+
+    por_id = {m.get("id"): m for m in marcas}
+    for i in a.ids:
+        if i not in por_id:
+            inf.error(i, "no está en el manifiesto")
+    elegidas = [por_id[i] for i in a.ids if i in por_id] if a.ids else marcas
+
+    for m in elegidas:
+        for v in m.get("variantes", []):
+            ruta = RAIZ / v.get("fichero", "")
+            if ruta.is_file():
+                validar_svg(ruta, m["id"], v, inf, a.medidas)
+    # Ficheros sueltos en logos/ que no están en el manifiesto: se revisan igual.
+    en_manifiesto = {v.get("fichero") for m in marcas for v in m.get("variantes", [])}
+    carpetas = [RAIZ / "logos" / m["id"] for m in elegidas] if a.ids else sorted((RAIZ / "logos").glob("*/"))
+    for carpeta in carpetas:
+        for svg in sorted(carpeta.glob("*.svg")):
+            if svg.relative_to(RAIZ).as_posix() not in en_manifiesto:
+                validar_svg(svg, carpeta.name, {"fondo": "claro"}, inf, True)
+    if a.medidas:
+        guardar_manifiesto(marcas)
+    validar_esquema(marcas, inf)
+    validar_coherencia(marcas, inf)
+
+    ids_sel = {m["id"] for m in elegidas}
+
+    def es_de_seleccion(linea: str) -> bool:
+        m = re.search(r"manifiesto\[([^\]]+)\]|logos/([^/]+)/", linea)
+        if not a.ids or not m:
+            return True
+        return (m.group(1) or m.group(2)) in ids_sel
+
+    def agrupar(lineas: list[str]) -> list[str]:
+        # Misma línea repetida (por ejemplo, 12 atributos class) se muestra una vez con su cuenta.
+        cuenta: dict[str, int] = {}
+        for linea in lineas:
+            cuenta[linea] = cuenta.get(linea, 0) + 1
+        return [f"{k} (x{n})" if n > 1 else k for k, n in cuenta.items()]
+
+    errores = agrupar([e for e in inf.errores if es_de_seleccion(e)])
+    avisos = agrupar([x for x in inf.avisos if es_de_seleccion(x)])
+    for linea in errores + avisos:
+        print(linea)
+    n_var = sum(len(m.get("variantes", [])) for m in elegidas)
+    print(f"\n{len(elegidas)} marcas, {n_var} variantes: {len(errores)} errores, {len(avisos)} avisos")
+    return 1 if errores else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
