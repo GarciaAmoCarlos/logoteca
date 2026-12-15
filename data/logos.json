@@ -43,6 +43,48 @@
     "actualizado": "2026-12-15"
   },
   {
+    "id": "atresmedia-publicidad",
+    "nombre": "Atresmedia Publicidad",
+    "alias": [],
+    "dominio": "atresmediapublicidad.com",
+    "matriz": "atresmedia",
+    "roles": [
+      "medio"
+    ],
+    "sector": "Publicidad y AdTech",
+    "pais": "ES",
+    "estado": "revision",
+    "variantes": [
+      {
+        "fichero": "logos/atresmedia-publicidad/atresmedia-publicidad--logo-blanco.svg",
+        "tipo": "logo",
+        "color": "blanco",
+        "fondo": "oscuro",
+        "origen": "oficial",
+        "fuente": "web_oficial",
+        "fuente_url": "https://www.atresmedia.com/",
+        "original": "inbox/atresmedia-publicidad/atresmedia-publicidad-web-blanco.svg",
+        "proporcion": 2.321,
+        "bytes": 3597
+      },
+      {
+        "fichero": "logos/atresmedia-publicidad/atresmedia-publicidad--logo-negro.svg",
+        "tipo": "logo",
+        "color": "negro",
+        "fondo": "claro",
+        "origen": "derivada",
+        "fuente": "web_oficial",
+        "fuente_url": "https://www.atresmedia.com/",
+        "original": "inbox/atresmedia-publicidad/atresmedia-publicidad-web-blanco.svg",
+        "derivada_de": "logos/atresmedia-publicidad/atresmedia-publicidad--logo-blanco.svg",
+        "proporcion": 2.321,
+        "bytes": 3561
+      }
+    ],
+    "notas": "Solo hay vector oficial de la versión de contorno blanco (web de Atresmedia). La negra es derivada (una tinta). No hay vector oficial de la versión en color: en la base solo está en PNG. Rol: dudoso, se marca como medio a falta de criterio de Carlos.",
+    "actualizado": "2026-12-15"
+  },
+  {
     "id": "bbc",
     "nombre": "BBC",
     "alias": [
