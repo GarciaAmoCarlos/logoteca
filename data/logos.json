@@ -147,5 +147,34 @@
     ],
     "notas": "Dos colores (verde y azul marino): no se deriva la versión para oscuro. El texto azul marino no se lee sobre oscuro. Falta la versión negativa oficial: buscarla en el kit de prensa de Atresmedia. El pack de la base trae una para oscuro hecha por recoloreado, que no se usa. El SVG del pack de la base es una copia retocada del original (INVENTARIO, sección 2); hay que contrastarlo con el original cuando el entorno tenga acceso a Wikimedia.",
     "actualizado": "2026-12-15"
+  },
+  {
+    "id": "onda-cero",
+    "nombre": "Onda Cero",
+    "alias": [],
+    "dominio": "ondacero.es",
+    "matriz": "atresmedia",
+    "roles": [
+      "medio"
+    ],
+    "sector": "Radio y audio",
+    "pais": "ES",
+    "estado": "revision",
+    "variantes": [
+      {
+        "fichero": "logos/onda-cero/onda-cero--logo-color.svg",
+        "tipo": "logo",
+        "color": "color",
+        "fondo": "ambos",
+        "origen": "oficial",
+        "fuente": "base_carlos",
+        "fuente_url": null,
+        "proporcion": 1.292,
+        "bytes": 5797,
+        "original": "inbox/base-carlos/Logos/zip-oficiales-radio/Radio/onda-cero/svg/onda-cero_color-sobre-claro.svg"
+      }
+    ],
+    "notas": "Original: Onda Cero logo.svg en Wikimedia Commons, según la ficha. Multicolor con máscara: no se deriva. El pack de la base trae una versión invertida hecha por recoloreado, que no se usa. La versión en color, con su placa blanca, se ve bien sobre oscuro. El SVG del pack de la base es una copia retocada del original (INVENTARIO, sección 2); hay que contrastarlo con el original cuando el entorno tenga acceso a Wikimedia.",
+    "actualizado": "2026-12-15"
   }
 ]
