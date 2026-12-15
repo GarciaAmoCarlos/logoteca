@@ -25,7 +25,7 @@ NS_PERMITIDOS = {SVG_NS, XLINK_NS, "http://www.w3.org/XML/1998/namespace"}
 
 ID_MARCA = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 NOMBRE_FICHERO = re.compile(
-    r"^(?P<id>[a-z0-9]+(?:-[a-z0-9]+)*)--(?P<tipo>logo|simbolo|wordmark)-(?P<color>color|blanco|negro)\.svg$"
+    r"^(?P<id>[a-z0-9]+(?:-[a-z0-9]+)*)--(?P<tipo>logo|simbolo|wordmark)-(?P<color>color|negativo|blanco|negro)\.svg$"
 )
 
 # Elementos que no se pintan directamente (definiciones, máscaras, recortes...).

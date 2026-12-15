@@ -32,7 +32,7 @@ La especificación completa está en `docs/SPEC.md`. Léela antes de tu primera 
 ## Nombres
 
 - `id` de marca: minúsculas, sin acentos, con guiones. Ejemplos: `la-sexta`, `movistar-plus`.
-- Fichero: `<id>--<tipo>-<color>.svg`, con tipo `logo`, `simbolo` o `wordmark` y color `color`, `blanco` o `negro`. Ejemplo: `la-sexta--logo-color.svg`.
+- Fichero: `<id>--<tipo>-<color>.svg`, con tipo `logo`, `simbolo` o `wordmark` y color `color`, `negativo`, `blanco` o `negro`. `negativo` es la versión oficial en color para fondo oscuro, cuando la marca tiene dos versiones en color (por ejemplo, texto oscuro para claro y texto blanco para oscuro). Ejemplo: `la-sexta--logo-color.svg`.
 
 ## Antes de dar un lote por terminado
 

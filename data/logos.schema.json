@@ -89,10 +89,10 @@
       "properties": {
         "fichero": {
           "type": "string",
-          "pattern": "^logos/[a-z0-9-]+/[a-z0-9-]+--(logo|simbolo|wordmark)-(color|blanco|negro)\\.svg$"
+          "pattern": "^logos/[a-z0-9-]+/[a-z0-9-]+--(logo|simbolo|wordmark)-(color|negativo|blanco|negro)\\.svg$"
         },
         "tipo": { "enum": ["logo", "simbolo", "wordmark"] },
-        "color": { "enum": ["color", "blanco", "negro"] },
+        "color": { "enum": ["color", "negativo", "blanco", "negro"] },
         "fondo": {
           "enum": ["claro", "oscuro", "ambos"],
           "description": "Fondo para el que sirve. 'ambos' cuando la misma variante se ve bien en claro y en oscuro."
