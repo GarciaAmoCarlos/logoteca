@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Logoteca</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Crect x='8' y='8' width='7' height='7' rx='2' fill='%23fff'/%3E%3Crect x='17' y='8' width='7' height='7' rx='2' fill='%23fff' opacity='.55'/%3E%3Crect x='8' y='17' width='7' height='7' rx='2' fill='%23fff' opacity='.55'/%3E%3Crect x='17' y='17' width='7' height='7' rx='2' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="barra">
+    <a class="marca-app" href="./" aria-label="Logoteca, inicio">
+      <span class="marca-app__icono" aria-hidden="true"></span>
+      <span class="marca-app__nombre">Logoteca</span>
+    </a>
+    <label class="buscador">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="Buscar marca, alias o dominio" autocomplete="off" spellcheck="false" aria-label="Buscar marca">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+    <button class="boton boton--primario" id="pedir" type="button">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Pedir un logo</span>
+    </button>
+  </header>
+
+  <nav class="filtros" aria-label="Filtros">
+    <div class="chips" id="chips" role="toolbar" aria-label="Filtrar por rol y sector"></div>
+    <div class="ajustes">
+      <div class="segmento" role="radiogroup" aria-label="Fondo de las tarjetas" id="fondos">
+        <button type="button" role="radio" data-fondo="auto" aria-checked="true" title="Cada versión sobre su fondo previsto">Auto</button>
+        <button type="button" role="radio" data-fondo="claro" aria-checked="false">Claro</button>
+        <button type="button" role="radio" data-fondo="oscuro" aria-checked="false">Oscuro</button>
+        <label class="segmento__color" title="Fondo de color libre">
+          <input type="color" id="color-libre" value="#2f5bea" aria-label="Color de fondo libre">
+        </label>
+      </div>
+      <div class="segmento" role="radiogroup" aria-label="Vista" id="vistas">
+        <button type="button" role="radio" data-vista="mosaico" aria-checked="true">Mosaico</button>
+        <button type="button" role="radio" data-vista="grupos" aria-checked="false">Grupos</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <p class="resumen" id="resumen" aria-live="polite"></p>
+    <div id="catalogo"></div>
+    <div class="vacio" id="vacio" hidden>
+      <p class="vacio__titulo">No hay ningún logo con “<span id="vacio-q"></span>”.</p>
+      <p>Puedes pedirlo y lo añadimos al catálogo.</p>
+      <button class="boton boton--primario" type="button" id="pedir-vacio">Pedir este logo</button>
+    </div>
+  </main>
+
+  <dialog class="ficha" id="ficha" aria-labelledby="ficha-nombre">
+    <button class="icono-btn ficha__cerrar" type="button" data-cerrar aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="ficha__cuerpo">
+      <div class="ficha__escenario" id="ficha-escenario"></div>
+      <div class="ficha__info">
+        <p class="ficha__sup" id="ficha-sup"></p>
+        <h2 id="ficha-nombre"></h2>
+        <dl class="ficha__datos" id="ficha-datos"></dl>
+        <div class="ficha__fondo">
+          <span>Fondo</span>
+          <div class="segmento segmento--peq" role="radiogroup" aria-label="Fondo de la vista previa" id="ficha-fondos">
+            <button type="button" role="radio" data-fondo="auto" aria-checked="true">Auto</button>
+            <button type="button" role="radio" data-fondo="claro" aria-checked="false">Claro</button>
+            <button type="button" role="radio" data-fondo="oscuro" aria-checked="false">Oscuro</button>
+            <label class="segmento__color" title="Fondo de color libre">
+              <input type="color" id="ficha-color" value="#2f5bea" aria-label="Color de fondo libre">
+            </label>
+          </div>
+        </div>
+        <h3>Versiones</h3>
+        <ul class="variantes" id="ficha-variantes"></ul>
+        <div class="ficha__notas" id="ficha-notas"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="pedido" id="pedido" aria-labelledby="pedido-titulo">
+    <form method="dialog" id="pedido-form">
+      <button class="icono-btn pedido__cerrar" type="button" data-cerrar aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <h2 id="pedido-titulo">Pedir un logo</h2>
+      <p class="pedido__intro">Se abrirá una petición en GitHub ya rellena. Solo tienes que pulsar <strong>Create</strong> (o <strong>Submit new issue</strong>).</p>
+      <label>Marca <span class="req">*</span>
+        <input name="marca" required maxlength="80" placeholder="Por ejemplo, Telecinco">
+      </label>
+      <label>Web de la marca
+        <input name="web" maxlength="120" placeholder="telecinco.es" inputmode="url">
+      </label>
+      <fieldset>
+        <legend>¿Para qué fondo?</legend>
+        <label class="opcion"><input type="radio" name="fondo" value="ambos" checked> Los dos</label>
+        <label class="opcion"><input type="radio" name="fondo" value="claro"> Claro</label>
+        <label class="opcion"><input type="radio" name="fondo" value="oscuro"> Oscuro</label>
+      </fieldset>
+      <label>Para qué lo necesitas
+        <textarea name="uso" rows="3" maxlength="500" placeholder="Deck para cliente, dashboard, informe…"></textarea>
+      </label>
+      <div class="pedido__acciones">
+        <button class="boton" type="button" data-cerrar>Cancelar</button>
+        <button class="boton boton--primario" type="submit">Abrir petición</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
