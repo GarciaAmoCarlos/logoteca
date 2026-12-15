@@ -1,0 +1,17 @@
+Archivo de logotipos oficiales Smartclip (solo packs extraídos bien).
+
+173 packs. Cada pack: 4 SVG + 4 PNG a 2600 px, fondo transparente, más su ficha de procedencia.
+Solo incluye los packs oficiales (archivo descargado del sitio oficial o de Wikimedia Commons).
+Los 103 packs vectorizados desde imagen NO están en este ZIP.
+
+Carpetas:
+- TV Lineal: canales de televisión lineal (Atresmedia, RTVE, autonómicas, temáticos de pago).
+- CTV: canales FAST, OTT y plataformas de streaming del mediakit CTV.
+- Web: medios y portales web, organizados por temática según la taxonomía de contenido IAB
+  (Noticias, Deportes, Cocina, Estilo y moda, Salud y bienestar, Hogar, Motor, Viajes,
+  Compras, Inmobiliario, Sociedad, Negocios y finanzas, Ciencia y naturaleza, Entretenimiento).
+- Radio: emisoras (Los40, Europa FM, Melodía FM, RAC1, Cadena SER, Onda Cero).
+- Fabricantes TV: fabricantes de televisores.
+
+Nota: dos marcas aparecen con dos packs oficiales distintos (HuffPost de dos lotes);
+se conservan ambos porque son archivos oficiales diferentes.

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 261 243" role="img" aria-label="Performance TV by Smartclip - símbolo">
+  <title>Performance TV by Smartclip - símbolo</title>
+    <linearGradient id="gS" gradientUnits="userSpaceOnUse" x1="-2" y1="238" x2="193" y2="43">
+      <stop offset="0.0000" stop-color="#9EE9FC"/>
+      <stop offset="0.0641" stop-color="#A3E5FA"/>
+      <stop offset="0.1795" stop-color="#C6C1EA"/>
+      <stop offset="0.3205" stop-color="#E5A2DD"/>
+      <stop offset="0.3846" stop-color="#E89FDB"/>
+      <stop offset="0.5000" stop-color="#FB8FD0"/>
+      <stop offset="0.5513" stop-color="#FD93CA"/>
+      <stop offset="0.6154" stop-color="#FD9CC3"/>
+      <stop offset="0.6795" stop-color="#FDA9B9"/>
+      <stop offset="0.7436" stop-color="#FDB3B2"/>
+      <stop offset="0.8077" stop-color="#FDBDAB"/>
+      <stop offset="0.8590" stop-color="#FDCF9D"/>
+      <stop offset="0.9359" stop-color="#FDD996"/>
+      <stop offset="1.0000" stop-color="#FEE28F"/>
+    </linearGradient>
+  <g transform="translate(0,-45)" fill="url(#gS)">
+    <rect x="100" y="45" width="34" height="34"/>
+    <rect x="166" y="46" width="34" height="34"/>
+    <rect x="68" y="79" width="31" height="31"/>
+    <rect x="133" y="79" width="34" height="34"/>
+    <rect x="102" y="114" width="31" height="31"/>
+    <rect x="166" y="113" width="34" height="34"/>
+    <rect x="135" y="147" width="32" height="32"/>
+    <rect x="39" y="119" width="23" height="23"/>
+    <rect x="68" y="148" width="24" height="24"/>
+    <rect x="5" y="159" width="16" height="16"/>
+    <rect x="36" y="187" width="16" height="16"/>
+    <rect x="94" y="185" width="24" height="24"/>
+    <rect x="0" y="216" width="12" height="12"/>
+  </g>
+</svg>

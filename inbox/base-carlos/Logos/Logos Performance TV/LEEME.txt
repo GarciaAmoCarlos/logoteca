@@ -1,0 +1,50 @@
+Performance TV by Smartclip: pack de logos
+==========================================
+
+Contenido: 13 versiones, cada una en SVG (vectorial, escalable) y PNG
+(transparente, alta resolución: 2600 px las horizontales, 1800 px las
+verticales, 1600 px el símbolo).
+
+Versiones
+---------
+Horizontal (principal):
+- color-sobre-oscuro: símbolo con degradado, texto blanco. Para fondos oscuros.
+- color-sobre-claro: símbolo con degradado, texto en #1A1A1A. Para fondos claros.
+- monocromo-blanco: todo en blanco. Para fondos de color u oscuros cuando
+  no debe usarse el degradado.
+- monocromo-negro: todo en #1A1A1A. Para fondos claros a una tinta.
+Horizontal sin byline (sin "by Smartclip"): en color sobre oscuro y sobre
+claro. Para espacios pequeños o contextos donde la firma ya aparece.
+Vertical (símbolo sobre el texto): color sobre oscuro, color sobre claro,
+monocromo blanco y monocromo negro. Para formatos cuadrados, social y vídeo.
+Símbolo solo: color, monocromo blanco y monocromo negro. Para avatar,
+favicon, app icon y marcas de agua.
+
+Cómo está construido
+--------------------
+Es una reconstrucción vectorial fiel desde el PNG que enviaste:
+- El símbolo son cuadrados con su posición y tamaño medidos del original,
+  rellenos con un único degradado diagonal global (en el original el color
+  depende solo de la posición diagonal, no de cada cuadrado).
+- El texto está convertido a contornos trazados desde el original: el SVG
+  no depende de ninguna tipografía instalada y no se deforma entre equipos.
+- Comprobación frente a tu PNG: coincidencia del 96,6 % píxel a píxel
+  (el resto es antialiasing de bordes).
+
+Colores
+-------
+- Texto sobre claro y monocromos oscuros: #1A1A1A.
+- Degradado del símbolo, de abajo izquierda a arriba derecha:
+  cian #9EE9FC, lavanda #C6C1EA, rosa #FD93CA, melocotón #FDB3B2,
+  amarillo #FEE28F.
+
+Notas
+-----
+- En tu PNG original el cuadrado cian de la esquina inferior izquierda
+  llegaba justo al borde del lienzo. En el pack queda completo, con el
+  margen estándar del resto de versiones.
+- Sobre fondos blancos los tonos pastel del símbolo (cian y amarillo)
+  tienen poco contraste. Es el degradado original; si necesitas una
+  variante reforzada para fondos claros, se puede oscurecer el degradado.
+- Si existe un máster vectorial original del logo, conviene usarlo como
+  fuente oficial y guardar este pack como sustituto fiel.

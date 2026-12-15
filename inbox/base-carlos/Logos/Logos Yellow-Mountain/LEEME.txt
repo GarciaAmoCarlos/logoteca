@@ -1,0 +1,51 @@
+Yellow Mountain (Climb Higher): pack de logos
+==============================================
+
+Contenido: 13 versiones, cada una en SVG (vectorial, escalable) y PNG
+(transparente, alta resolución: 2800 px las horizontales, 1800 px las
+verticales, 1600 px el símbolo).
+
+Versiones
+---------
+Horizontal (principal):
+- color-sobre-oscuro: icono original, texto blanco. Para fondos oscuros.
+- color-sobre-claro: icono original, texto en el gris de marca #595959.
+  Para fondos claros.
+- monocromo-blanco: todo en blanco, con la arista y la nieve del icono
+  en negativo (se ve el fondo). Para fondos de color u oscuros a una tinta.
+- monocromo-negro: todo en #1A1A1A, montañas en negativo. Fondos claros
+  a una tinta.
+Horizontal sin claim (sin "Climb Higher"): en color sobre oscuro y sobre
+claro. Para espacios pequeños o donde el claim ya aparece.
+Vertical (icono sobre el texto): color sobre oscuro, color sobre claro,
+monocromo blanco y monocromo negro. Para formatos cuadrados, social y vídeo.
+Símbolo solo (el círculo): color, monocromo blanco y monocromo negro.
+Para avatar, favicon, app icon y marcas de agua.
+
+Cómo está construido
+--------------------
+Reconstrucción vectorial fiel desde el PNG que enviaste:
+- El icono son círculos reales medidos del original (aro exterior y
+  círculo interior) más la arista amarilla y la masa de nieve trazadas
+  como polígonos: en el original son rectas, así que el vector es exacto.
+- El texto está convertido a contornos trazados desde el original: el SVG
+  no depende de ninguna tipografía instalada.
+- Comprobación frente a tu PNG: coincidencia del 98,4 % píxel a píxel
+  (el resto es antialiasing de bordes).
+
+Colores
+-------
+- Aro: #D9D9D9. Círculo interior: #595959. Arista: #EDC100.
+- Nieve y texto sobre oscuro: #FFFFFF. Texto sobre claro: #595959.
+- Monocromo negro: #1A1A1A.
+
+Notas
+-----
+- Sobre fondos muy claros el aro #D9D9D9 se percibe poco. Es el color
+  original del logo; si necesitas una variante reforzada para fondos
+  claros, se puede oscurecer solo el aro.
+- En los monocromos, la arista y la nieve van en negativo: el icono se
+  lee por la silueta recortada sobre el disco. Sobre fondos con mucho
+  ruido visual, la versión en color funciona mejor.
+- Si existe un máster vectorial original del logo, conviene usarlo como
+  fuente oficial y guardar este pack como sustituto fiel.
