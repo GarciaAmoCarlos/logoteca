@@ -270,11 +270,11 @@
         "color": "negro",
         "fondo": "claro",
         "origen": "oficial",
-        "fuente": "base_carlos",
-        "fuente_url": null,
-        "original": "inbox/base-carlos/Logos/zip-oficiales-web/Web/Noticias/ideal/svg/ideal_color-sobre-claro.svg",
-        "proporcion": 5.258,
-        "bytes": 1693
+        "fuente": "web_oficial",
+        "fuente_url": "https://www.ideal.es/",
+        "original": "inbox/ideal/logo-ideal-web-2026-12-15.svg",
+        "proporcion": 5.342,
+        "bytes": 2238
       },
       {
         "fichero": "logos/ideal/ideal--logo-blanco.svg",
@@ -282,15 +282,15 @@
         "color": "blanco",
         "fondo": "oscuro",
         "origen": "derivada",
-        "fuente": "base_carlos",
-        "fuente_url": null,
-        "original": "inbox/base-carlos/Logos/zip-oficiales-web/Web/Noticias/ideal/svg/ideal_color-sobre-claro.svg",
+        "fuente": "web_oficial",
+        "fuente_url": "https://www.ideal.es/",
+        "original": "inbox/ideal/logo-ideal-web-2026-12-15.svg",
         "derivada_de": "logos/ideal/ideal--logo-negro.svg",
-        "proporcion": 5.258,
-        "bytes": 1705
+        "proporcion": 5.342,
+        "bytes": 2250
       }
     ],
-    "notas": "Duda para Carlos: el original del CDN de Ideal era la versión de luto (con lazo) y quien montó el pack quitó el lazo. Eso es retocar el logo; lo correcto es bajar el logo vigente sin luto de ideal.es cuando se abra ese dominio. Una tinta: la versión blanca es derivada. El SVG del pack de la base es una copia retocada del original (INVENTARIO, sección 2); hay que contrastarlo con el original cuando el entorno tenga acceso a Wikimedia.",
+    "notas": "Logo vigente sin luto de la cabecera de ideal.es (static.vocstatic.com), descargado el 15-dic-2026. Sustituye a la versión de la base, a la que se había quitado el lazo a mano. Una tinta: la blanca es derivada.",
     "actualizado": "2026-12-15"
   },
   {
