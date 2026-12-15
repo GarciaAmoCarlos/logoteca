@@ -45,7 +45,7 @@ Cada uno de los 173 packs trae 4 SVG (`color-sobre-claro`, `color-sobre-oscuro`,
 7. **Ids y clases que chocarán al incrustar.** 450 SVG tienen ids internos sin prefijo (`Layer_1`, `cls-1`...) y 148 llevan un bloque `<style>` con clases genéricas. Al incrustar varios logos en una misma página, las clases chocan igual que los ids. `scripts/normalizar` debe resolver las clases a atributos y prefijar los ids.
 8. **Higiene SVG frente a la sección 6 de la SPEC.** 420 SVG llevan `width`/`height` fijos, 68 no tienen `viewBox` (17 packs), 252 llevan metadatos de editor y 36 pesan más de 50 KB (FailArmy 134 KB, Daily Mail 123 KB, Men's Health 113 KB, Tennis Channel 65 KB, y los 20 de Performance TV y Yellow Mountain). Ninguno tiene `<image>`, `<text>`, scripts ni referencias externas.
 9. **En 75 packs el "color sobre oscuro" es el mismo fichero que el "color sobre claro"**, y en 52 el "color sobre oscuro" es igual al "monocromo blanco". Es decir: en la práctica la mayoría de marcas tiene 3 variantes distintas, no 4.
-10. **Casos con decisión pendiente de Carlos** (ya anotados en las fichas): Antena 3 (logo 2025 frente al 2017-2025 de la hoja de Carlos), Sanyo (marca histórica), Seiki (vigencia sin confirmar), Sony (Commons avisa de que el SVG parece auto-trazado), 2M y Diario del AltoAragón (solo símbolo, sin texto).
+10. **Casos con decisión pendiente de Carlos** (ya anotados en las fichas): Antena 3 (resuelto: se usa el logo 2025, el vigente), Sanyo (marca histórica), Seiki (vigencia sin confirmar), Sony (Commons avisa de que el SVG parece auto-trazado), 2M y Diario del AltoAragón (solo símbolo, sin texto).
 
 ## 3. Vector real y raster
 
@@ -378,7 +378,7 @@ Columnas:
 | Performance TV | `Logos Performance TV` | Alta | Reconstrucción desde PNG | 13 SVG | No oficial. Falta el máster de marca |
 | Yellow Mountain | `Logos Yellow-Mountain` | Alta | Reconstrucción desde PNG | 13 SVG | No oficial. Falta el máster de marca |
 
-## 8. Propuesta: lista cerrada de sectores
+## 8. Lista cerrada de sectores (aprobada por Carlos el 15-dic)
 
 El campo `sector` es uno solo por marca. Propongo dos bloques: uno para medios, plataformas y empresas del sector publicitario, y otro para anunciantes con la clasificación de InfoAdex, como pide la SPEC.
 
@@ -407,7 +407,7 @@ Aviso: esta lista la escribo de memoria a partir de los informes de InfoAdex. No
 
 Regla propuesta: si una marca tiene el rol `anunciante` además de otro (Samsung es fabricante y anunciante; Vodafone es plataforma y anunciante), el `sector` es el de su actividad principal y el rol `anunciante` permite filtrarla con los anunciantes.
 
-## 9. Propuesta: marcas matriz y submarcas
+## 9. Marcas matriz y submarcas (aprobadas por Carlos el 15-dic)
 
 Solo marcas que están en la base o en el piloto. "Confianza" indica si la relación es un dato que conozco bien o si hay que comprobarlo antes de escribirlo en el manifiesto (regla 2: no inventar datos).
 
@@ -442,7 +442,7 @@ Decisiones de modelo que propongo:
 - Las matrices también son marcas del catálogo y necesitan logo propio (Vocento, PRISA, RTVE, Godó, Prensa Ibérica, CCMA, NBCUniversal, Paramount...). La mayoría no está en la base: entrarían en la fase 2.
 - HuffPost: una sola marca, id `huffpost`.
 
-## 10. Propuesta: las 20 marcas del piloto
+## 10. Las 20 marcas del piloto (aprobadas por Carlos el 15-dic)
 
 Mezcla de fáciles y difíciles. Las 7 de la sección 11 de la SPEC van todas. Cada una prueba algo distinto del proceso.
 
@@ -455,7 +455,7 @@ Mezcla de fáciles y difíciles. Las 7 de la sección 11 de la SPEC van todas. C
 | 5 | Teads | Difícil | Sección 11. No está en la base; solo existía en blanco |
 | 6 | Endesa | Difícil | Sección 11. Degradados y máscaras: no se puede derivar; ids que chocan |
 | 7 | Santalucía | Difícil | Sección 11. Falta la versión para oscuro |
-| 8 | Antena 3 | Media | Decidir versión 2025 frente a 2017-2025 |
+| 8 | Antena 3 | Media | Versión 2025 (decidido): es la vigente en la cabecera de antena3.com y la que Atresmedia usa desde enero de 2025; la 2017-2025 queda como histórica |
 | 9 | Smartclip | Difícil | Solo PNG; vector desde web o kit de marca |
 | 10 | Performance TV | Difícil | Reconstrucción no oficial; hace falta el máster |
 | 11 | Atresmedia Publicidad | Media | Submarca; solo PNG |
