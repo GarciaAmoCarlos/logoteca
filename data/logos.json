@@ -294,6 +294,38 @@
     "actualizado": "2026-12-15"
   },
   {
+    "id": "la-1",
+    "nombre": "La 1",
+    "alias": [
+      "La 1 de TVE",
+      "TVE"
+    ],
+    "dominio": "rtve.es",
+    "matriz": "rtve",
+    "roles": [
+      "medio"
+    ],
+    "sector": "Televisión",
+    "pais": "ES",
+    "estado": "revision",
+    "variantes": [
+      {
+        "fichero": "logos/la-1/la-1--logo-color.svg",
+        "tipo": "logo",
+        "color": "color",
+        "fondo": "ambos",
+        "origen": "oficial",
+        "fuente": "wikimedia",
+        "fuente_url": "https://commons.wikimedia.org/wiki/File:La_1_2026.svg",
+        "original": "inbox/base-carlos/Logos/zip-oficiales-tv-lineal/TV Lineal/la-1/svg/la-1_color-sobre-claro.svg",
+        "proporcion": 0.506,
+        "bytes": 578
+      }
+    ],
+    "notas": "El fichero de la base es byte a byte el original de Commons (mismo SHA-1), así que la fuente es Wikimedia. Logo 2026 de RTVE, una tinta azul: se ve en los dos fondos. Commons lo marca como PD-textlogo y con marca registrada.",
+    "actualizado": "2026-12-15"
+  },
+  {
     "id": "la-sexta",
     "nombre": "laSexta",
     "alias": [
