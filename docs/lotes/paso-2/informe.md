@@ -40,3 +40,10 @@ Resultado de `scripts/validar`: 0 errores y 6 avisos (4 de matrices que aún no 
 2. **laSexta**: sin versión para fondo oscuro. Hay que sacarla del kit de prensa de Atresmedia.
 3. **Onda Cero**: sobre oscuro se pierde el borde negro de la placa, pero el logo se lee. ¿Vale como variante para los dos fondos?
 4. **Todas**: los SVG de la base son copias retocadas del original (INVENTARIO, sección 2). Se han usado para probar los scripts. En el piloto se contrastarán con el original de Wikimedia, que este entorno aún no alcanza.
+
+## Respuestas de Carlos (15-dic)
+
+1. Ideal: OK, en el piloto se baja el logo vigente sin luto de `ideal.es`.
+2. laSexta: Carlos no tiene el kit de prensa. En el piloto se busca la versión negativa en la web de laSexta o de Atresmedia.
+3. Onda Cero: OK, vale para los dos fondos.
+4. `fondo: ambos` y los campos nuevos: OK.
