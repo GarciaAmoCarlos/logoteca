@@ -71,5 +71,50 @@
     ],
     "notas": "Original: Europa FM 2022 logo.svg en Wikimedia Commons, según la ficha. Degradado: no admite versión blanca derivada; la versión en color se ve bien sobre oscuro. Si existe una blanca oficial, está en el kit de prensa de Atresmedia. El SVG del pack de la base es una copia retocada del original (INVENTARIO, sección 2); hay que contrastarlo con el original cuando el entorno tenga acceso a Wikimedia.",
     "actualizado": "2026-12-15"
+  },
+  {
+    "id": "ideal",
+    "nombre": "Ideal",
+    "alias": [
+      "Diario Ideal",
+      "IDEAL"
+    ],
+    "dominio": "ideal.es",
+    "matriz": "vocento",
+    "roles": [
+      "medio"
+    ],
+    "sector": "Prensa y noticias digitales",
+    "pais": "ES",
+    "estado": "revision",
+    "variantes": [
+      {
+        "fichero": "logos/ideal/ideal--logo-negro.svg",
+        "tipo": "logo",
+        "color": "negro",
+        "fondo": "claro",
+        "origen": "oficial",
+        "fuente": "base_carlos",
+        "fuente_url": null,
+        "original": "inbox/base-carlos/Logos/zip-oficiales-web/Web/Noticias/ideal/svg/ideal_color-sobre-claro.svg",
+        "proporcion": 5.258,
+        "bytes": 1693
+      },
+      {
+        "fichero": "logos/ideal/ideal--logo-blanco.svg",
+        "tipo": "logo",
+        "color": "blanco",
+        "fondo": "oscuro",
+        "origen": "derivada",
+        "fuente": "base_carlos",
+        "fuente_url": null,
+        "original": "inbox/base-carlos/Logos/zip-oficiales-web/Web/Noticias/ideal/svg/ideal_color-sobre-claro.svg",
+        "derivada_de": "logos/ideal/ideal--logo-negro.svg",
+        "proporcion": 5.258,
+        "bytes": 1705
+      }
+    ],
+    "notas": "Duda para Carlos: el original del CDN de Ideal era la versión de luto (con lazo) y quien montó el pack quitó el lazo. Eso es retocar el logo; lo correcto es bajar el logo vigente sin luto de ideal.es cuando se abra ese dominio. Una tinta: la versión blanca es derivada. El SVG del pack de la base es una copia retocada del original (INVENTARIO, sección 2); hay que contrastarlo con el original cuando el entorno tenga acceso a Wikimedia.",
+    "actualizado": "2026-12-15"
   }
 ]
