@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="1000"
+   height="750.25006"
+   id="svg2"
+   version="1.1"
+   inkscape:version="0.48.5 r10040">
+  <defs
+     id="defs4">
+    
+    
+    
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3107"
+       id="linearGradient3105"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(6.6076323,0,0,6.6076323,1058.6493,-6361.7046)"
+       x1="-172.28323"
+       y1="1112.0521"
+       x2="-37.994476"
+       y2="982.28046" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3246"
+       id="linearGradient3244"
+       x1="160.86868"
+       y1="2646.9165"
+       x2="566.34406"
+       y2="2205.627"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(2.0471311,0,0,2.0471311,-167.54098,-2773.1827)" />
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-159.5,-1898.6123)">
+    <rect
+       style="fill:url(#linearGradient3244);fill-opacity:0.99607843;fill-rule:evenodd;stroke:none"
+       id="rect3231"
+       width="999"
+       height="749.25006"
+       x="160"
+       y="1899.1123" />
+    <g
+       id="g3218"
+       transform="matrix(0.33378999,0,0,0.33378999,-248.97455,1841.6)">
+      
+      
+      
+      
+      <g
+         transform="matrix(4.7007075,0,0,4.7007075,1633.3507,-3686.2541)"
+         id="g3182">
+        <g
+           transform="matrix(0.82302261,0,0,-0.82302261,189.63913,997.27701)"
+           id="g3184">
+          
+        </g>
+        <g
+           transform="matrix(0.82302261,0,0,-0.82302261,85.355129,997.27701)"
+           id="g3188">
+          
+        </g>
+        <g
+           transform="matrix(0.82302261,0,0,-0.82302261,308.1885,958.5961)"
+           id="g3192">
+          
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
