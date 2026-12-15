@@ -246,6 +246,51 @@
     "actualizado": "2026-12-15"
   },
   {
+    "id": "movistar-plus",
+    "nombre": "Movistar Plus+",
+    "alias": [
+      "Movistar+",
+      "Movistar Plus"
+    ],
+    "dominio": "movistarplus.es",
+    "matriz": "telefonica",
+    "roles": [
+      "plataforma"
+    ],
+    "sector": "Plataforma de vídeo",
+    "pais": "ES",
+    "estado": "revision",
+    "variantes": [
+      {
+        "fichero": "logos/movistar-plus/movistar-plus--logo-negro.svg",
+        "tipo": "logo",
+        "color": "negro",
+        "fondo": "claro",
+        "origen": "oficial",
+        "fuente": "wikimedia",
+        "fuente_url": "https://commons.wikimedia.org/wiki/File:Movistar_Plus+_2022_logo.svg",
+        "original": "inbox/movistar-plus/Movistar_Plus+_2022_logo.svg",
+        "proporcion": 2.218,
+        "bytes": 1110
+      },
+      {
+        "fichero": "logos/movistar-plus/movistar-plus--logo-blanco.svg",
+        "tipo": "logo",
+        "color": "blanco",
+        "fondo": "oscuro",
+        "origen": "derivada",
+        "fuente": "wikimedia",
+        "fuente_url": "https://commons.wikimedia.org/wiki/File:Movistar_Plus+_2022_logo.svg",
+        "original": "inbox/movistar-plus/Movistar_Plus+_2022_logo.svg",
+        "derivada_de": "logos/movistar-plus/movistar-plus--logo-negro.svg",
+        "proporcion": 2.218,
+        "bytes": 1122
+      }
+    ],
+    "notas": "Logo 2022, una tinta. La blanca es derivada. La matriz se anota como telefonica (aún no está en el catálogo).",
+    "actualizado": "2026-12-15"
+  },
+  {
     "id": "neox",
     "nombre": "Neox",
     "alias": [],
