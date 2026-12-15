@@ -136,11 +136,11 @@
         "color": "negro",
         "fondo": "claro",
         "origen": "oficial",
-        "fuente": "base_carlos",
-        "fuente_url": null,
+        "fuente": "wikimedia",
+        "fuente_url": "https://commons.wikimedia.org/wiki/File:BBC_Logo_2021.svg",
+        "original": "inbox/bbc/BBC_Logo_2021.svg",
         "proporcion": 3.5,
-        "bytes": 1865,
-        "original": "inbox/base-carlos/Logos/zip-oficiales-ctv/CTV/bbc/svg/bbc_color-sobre-claro.svg"
+        "bytes": 1865
       },
       {
         "fichero": "logos/bbc/bbc--logo-blanco.svg",
@@ -148,15 +148,15 @@
         "color": "blanco",
         "fondo": "oscuro",
         "origen": "derivada",
-        "fuente": "base_carlos",
-        "fuente_url": null,
+        "fuente": "wikimedia",
+        "fuente_url": "https://commons.wikimedia.org/wiki/File:BBC_Logo_2021.svg",
+        "original": "inbox/bbc/BBC_Logo_2021.svg",
+        "derivada_de": "logos/bbc/bbc--logo-negro.svg",
         "proporcion": 3.5,
-        "bytes": 1877,
-        "original": "inbox/base-carlos/Logos/zip-oficiales-ctv/CTV/bbc/svg/bbc_color-sobre-claro.svg",
-        "derivada_de": "logos/bbc/bbc--logo-negro.svg"
+        "bytes": 1877
       }
     ],
-    "notas": "Original: BBC Logo 2021.svg en Wikimedia Commons, según la ficha del pack. La versión blanca es derivada (logo de una tinta). El SVG del pack de la base es una copia retocada del original (INVENTARIO, sección 2); hay que contrastarlo con el original cuando el entorno tenga acceso a Wikimedia.",
+    "notas": "Original de Commons (BBC_Logo_2021.svg, revisión de 2026-07), que sustituye a la copia retocada de la base. La blanca es derivada (una tinta).",
     "actualizado": "2026-12-15"
   },
   {
