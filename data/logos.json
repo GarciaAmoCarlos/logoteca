@@ -246,6 +246,35 @@
     "actualizado": "2026-12-15"
   },
   {
+    "id": "neox",
+    "nombre": "Neox",
+    "alias": [],
+    "dominio": "neox.atresmedia.com",
+    "matriz": "atresmedia",
+    "roles": [
+      "medio"
+    ],
+    "sector": "Televisión",
+    "pais": "ES",
+    "estado": "revision",
+    "variantes": [
+      {
+        "fichero": "logos/neox/neox--logo-color.svg",
+        "tipo": "logo",
+        "color": "color",
+        "fondo": "ambos",
+        "origen": "oficial",
+        "fuente": "wikimedia",
+        "fuente_url": "https://commons.wikimedia.org/wiki/File:Neox_2023_logo.svg",
+        "original": "inbox/base-carlos/Logos/zip-oficiales-tv-lineal/TV Lineal/neox/svg/neox_color-sobre-claro.svg",
+        "proporcion": 0.988,
+        "bytes": 829
+      }
+    ],
+    "notas": "El fichero de la base es byte a byte el original de Commons (mismo SHA-1), así que la fuente es Wikimedia. Una tinta amarilla (#EED044): se ve bien sobre oscuro y aceptable sobre claro, por eso fondo \"ambos\". No se derivan blanco ni negro porque el amarillo es el color de marca.",
+    "actualizado": "2026-12-15"
+  },
+  {
     "id": "onda-cero",
     "nombre": "Onda Cero",
     "alias": [],
