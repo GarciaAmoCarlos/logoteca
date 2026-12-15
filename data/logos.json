@@ -1,5 +1,36 @@
 [
   {
+    "id": "antena-3",
+    "nombre": "Antena 3",
+    "alias": [
+      "A3"
+    ],
+    "dominio": "antena3.com",
+    "matriz": "atresmedia",
+    "roles": [
+      "medio"
+    ],
+    "sector": "Televisión",
+    "pais": "ES",
+    "estado": "revision",
+    "variantes": [
+      {
+        "fichero": "logos/antena-3/antena-3--logo-color.svg",
+        "tipo": "logo",
+        "color": "color",
+        "fondo": "ambos",
+        "origen": "oficial",
+        "fuente": "wikimedia",
+        "fuente_url": "https://commons.wikimedia.org/wiki/File:Logo_Antena_3_2025_(Naranja).svg",
+        "original": "inbox/base-carlos/Logos/zip-oficiales-tv-lineal/TV Lineal/antena-3/svg/antena-3_color-sobre-claro.svg",
+        "proporcion": 1.09,
+        "bytes": 2396
+      }
+    ],
+    "notas": "El fichero de la base es byte a byte el original de Commons (mismo SHA-1), así que la fuente es Wikimedia. Versión 2025 (decidido por Carlos). Naranja de una tinta: se ve en los dos fondos.",
+    "actualizado": "2026-12-15"
+  },
+  {
     "id": "atresmedia",
     "nombre": "Atresmedia",
     "alias": [
