@@ -160,6 +160,37 @@
     "actualizado": "2026-12-15"
   },
   {
+    "id": "duck-tv",
+    "nombre": "Duck TV",
+    "alias": [
+      "ducktv"
+    ],
+    "dominio": "ducktv.tv",
+    "matriz": null,
+    "roles": [
+      "medio"
+    ],
+    "sector": "Canal temático y FAST",
+    "pais": null,
+    "estado": "revision",
+    "variantes": [
+      {
+        "fichero": "logos/duck-tv/duck-tv--logo-color.svg",
+        "tipo": "logo",
+        "color": "color",
+        "fondo": "ambos",
+        "origen": "oficial",
+        "fuente": "web_oficial",
+        "fuente_url": "https://www.ducktv.tv/",
+        "original": "inbox/duck-tv/character-logo-ducktv-web.svg",
+        "proporcion": 1.0,
+        "bytes": 12196
+      }
+    ],
+    "notas": "Logo de ducktv.tv (character-logo-ducktv.svg): vector puro con degradados, sin imagen incrustada. El brand-2022.svg de la web incrusta un PNG y no vale; el pack de la base lo había sustituido por un color plano, que es un retoque. Lleva aro blanco propio: se ve en los dos fondos.",
+    "actualizado": "2026-12-15"
+  },
+  {
     "id": "el-pais",
     "nombre": "El País",
     "alias": [
