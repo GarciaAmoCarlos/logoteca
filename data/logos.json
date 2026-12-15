@@ -129,6 +129,35 @@
     "actualizado": "2026-12-15"
   },
   {
+    "id": "endesa",
+    "nombre": "Endesa",
+    "alias": [],
+    "dominio": "endesa.com",
+    "matriz": null,
+    "roles": [
+      "anunciante"
+    ],
+    "sector": "Energía",
+    "pais": "ES",
+    "estado": "revision",
+    "variantes": [
+      {
+        "fichero": "logos/endesa/endesa--logo-color.svg",
+        "tipo": "logo",
+        "color": "color",
+        "fondo": "claro",
+        "origen": "oficial",
+        "fuente": "web_oficial",
+        "fuente_url": "https://www.endesa.com/es",
+        "original": "inbox/endesa/endesa_logo-web.svg",
+        "proporcion": 4.769,
+        "bytes": 12640
+      }
+    ],
+    "notas": "Logo vigente de la cabecera de endesa.com, con degradados. No se deriva una tinta. Falta la versión oficial para oscuro; la guía de aplicación del logo de Endesa (PDF en endesa.com, citado en Commons) es la fuente a revisar. En Commons hay un Endesa.svg anterior con 92 degradados y 10 máscaras que no se usa.",
+    "actualizado": "2026-12-15"
+  },
+  {
     "id": "europa-fm",
     "nombre": "Europa FM",
     "alias": [],
