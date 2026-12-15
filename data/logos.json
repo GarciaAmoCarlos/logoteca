@@ -1,0 +1,180 @@
+[
+  {
+    "id": "bbc",
+    "nombre": "BBC",
+    "alias": [
+      "British Broadcasting Corporation"
+    ],
+    "dominio": "bbc.com",
+    "matriz": null,
+    "roles": [
+      "medio"
+    ],
+    "sector": "Televisión",
+    "pais": "GB",
+    "estado": "revision",
+    "variantes": [
+      {
+        "fichero": "logos/bbc/bbc--logo-negro.svg",
+        "tipo": "logo",
+        "color": "negro",
+        "fondo": "claro",
+        "origen": "oficial",
+        "fuente": "base_carlos",
+        "fuente_url": null,
+        "proporcion": 3.5,
+        "bytes": 1865,
+        "original": "inbox/base-carlos/Logos/zip-oficiales-ctv/CTV/bbc/svg/bbc_color-sobre-claro.svg"
+      },
+      {
+        "fichero": "logos/bbc/bbc--logo-blanco.svg",
+        "tipo": "logo",
+        "color": "blanco",
+        "fondo": "oscuro",
+        "origen": "derivada",
+        "fuente": "base_carlos",
+        "fuente_url": null,
+        "proporcion": 3.5,
+        "bytes": 1877,
+        "original": "inbox/base-carlos/Logos/zip-oficiales-ctv/CTV/bbc/svg/bbc_color-sobre-claro.svg",
+        "derivada_de": "logos/bbc/bbc--logo-negro.svg"
+      }
+    ],
+    "notas": "Original: BBC Logo 2021.svg en Wikimedia Commons, según la ficha del pack. La versión blanca es derivada (logo de una tinta). El SVG del pack de la base es una copia retocada del original (INVENTARIO, sección 2); hay que contrastarlo con el original cuando el entorno tenga acceso a Wikimedia.",
+    "actualizado": "2026-12-15"
+  },
+  {
+    "id": "europa-fm",
+    "nombre": "Europa FM",
+    "alias": [],
+    "dominio": "europafm.com",
+    "matriz": "atresmedia",
+    "roles": [
+      "medio"
+    ],
+    "sector": "Radio y audio",
+    "pais": "ES",
+    "estado": "revision",
+    "variantes": [
+      {
+        "fichero": "logos/europa-fm/europa-fm--logo-color.svg",
+        "tipo": "logo",
+        "color": "color",
+        "fondo": "ambos",
+        "origen": "oficial",
+        "fuente": "base_carlos",
+        "fuente_url": null,
+        "proporcion": 4.668,
+        "bytes": 1672,
+        "original": "inbox/base-carlos/Logos/zip-oficiales-radio/Radio/europa-fm/svg/europa-fm_color-sobre-claro.svg"
+      }
+    ],
+    "notas": "Original: Europa FM 2022 logo.svg en Wikimedia Commons, según la ficha. Degradado: no admite versión blanca derivada; la versión en color se ve bien sobre oscuro. Si existe una blanca oficial, está en el kit de prensa de Atresmedia. El SVG del pack de la base es una copia retocada del original (INVENTARIO, sección 2); hay que contrastarlo con el original cuando el entorno tenga acceso a Wikimedia.",
+    "actualizado": "2026-12-15"
+  },
+  {
+    "id": "ideal",
+    "nombre": "Ideal",
+    "alias": [
+      "Diario Ideal",
+      "IDEAL"
+    ],
+    "dominio": "ideal.es",
+    "matriz": "vocento",
+    "roles": [
+      "medio"
+    ],
+    "sector": "Prensa y noticias digitales",
+    "pais": "ES",
+    "estado": "revision",
+    "variantes": [
+      {
+        "fichero": "logos/ideal/ideal--logo-negro.svg",
+        "tipo": "logo",
+        "color": "negro",
+        "fondo": "claro",
+        "origen": "oficial",
+        "fuente": "base_carlos",
+        "fuente_url": null,
+        "original": "inbox/base-carlos/Logos/zip-oficiales-web/Web/Noticias/ideal/svg/ideal_color-sobre-claro.svg",
+        "proporcion": 5.258,
+        "bytes": 1693
+      },
+      {
+        "fichero": "logos/ideal/ideal--logo-blanco.svg",
+        "tipo": "logo",
+        "color": "blanco",
+        "fondo": "oscuro",
+        "origen": "derivada",
+        "fuente": "base_carlos",
+        "fuente_url": null,
+        "original": "inbox/base-carlos/Logos/zip-oficiales-web/Web/Noticias/ideal/svg/ideal_color-sobre-claro.svg",
+        "derivada_de": "logos/ideal/ideal--logo-negro.svg",
+        "proporcion": 5.258,
+        "bytes": 1705
+      }
+    ],
+    "notas": "Duda para Carlos: el original del CDN de Ideal era la versión de luto (con lazo) y quien montó el pack quitó el lazo. Eso es retocar el logo; lo correcto es bajar el logo vigente sin luto de ideal.es cuando se abra ese dominio. Una tinta: la versión blanca es derivada. El SVG del pack de la base es una copia retocada del original (INVENTARIO, sección 2); hay que contrastarlo con el original cuando el entorno tenga acceso a Wikimedia.",
+    "actualizado": "2026-12-15"
+  },
+  {
+    "id": "la-sexta",
+    "nombre": "laSexta",
+    "alias": [
+      "La Sexta"
+    ],
+    "dominio": "lasexta.com",
+    "matriz": "atresmedia",
+    "roles": [
+      "medio"
+    ],
+    "sector": "Televisión",
+    "pais": "ES",
+    "estado": "revision",
+    "variantes": [
+      {
+        "fichero": "logos/la-sexta/la-sexta--logo-color.svg",
+        "tipo": "logo",
+        "color": "color",
+        "fondo": "claro",
+        "origen": "oficial",
+        "fuente": "base_carlos",
+        "fuente_url": "https://commons.wikimedia.org/wiki/File:LaSexta_2024_Logo.svg",
+        "proporcion": 0.808,
+        "bytes": 1857,
+        "original": "inbox/base-carlos/Logos/zip-oficiales-tv-lineal/TV Lineal/lasexta/svg/lasexta_color-sobre-claro.svg"
+      }
+    ],
+    "notas": "Dos colores (verde y azul marino): no se deriva la versión para oscuro. El texto azul marino no se lee sobre oscuro. Falta la versión negativa oficial: buscarla en el kit de prensa de Atresmedia. El pack de la base trae una para oscuro hecha por recoloreado, que no se usa. El SVG del pack de la base es una copia retocada del original (INVENTARIO, sección 2); hay que contrastarlo con el original cuando el entorno tenga acceso a Wikimedia.",
+    "actualizado": "2026-12-15"
+  },
+  {
+    "id": "onda-cero",
+    "nombre": "Onda Cero",
+    "alias": [],
+    "dominio": "ondacero.es",
+    "matriz": "atresmedia",
+    "roles": [
+      "medio"
+    ],
+    "sector": "Radio y audio",
+    "pais": "ES",
+    "estado": "revision",
+    "variantes": [
+      {
+        "fichero": "logos/onda-cero/onda-cero--logo-color.svg",
+        "tipo": "logo",
+        "color": "color",
+        "fondo": "ambos",
+        "origen": "oficial",
+        "fuente": "base_carlos",
+        "fuente_url": null,
+        "proporcion": 1.292,
+        "bytes": 5797,
+        "original": "inbox/base-carlos/Logos/zip-oficiales-radio/Radio/onda-cero/svg/onda-cero_color-sobre-claro.svg"
+      }
+    ],
+    "notas": "Original: Onda Cero logo.svg en Wikimedia Commons, según la ficha. Multicolor con máscara: no se deriva. El pack de la base trae una versión invertida hecha por recoloreado, que no se usa. La versión en color, con su placa blanca, se ve bien sobre oscuro. El SVG del pack de la base es una copia retocada del original (INVENTARIO, sección 2); hay que contrastarlo con el original cuando el entorno tenga acceso a Wikimedia.",
+    "actualizado": "2026-12-15"
+  }
+]

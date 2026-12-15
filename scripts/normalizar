@@ -1,0 +1,313 @@
+#!/usr/bin/env python3
+"""Normaliza un logotipo de origen real a SVG maestro de la Logoteca (SPEC, sección 5, paso 3).
+
+Uso:
+  scripts/normalizar ORIGEN DESTINO.svg [--conservar-fondo] [--tinta '#FFFFFF']
+
+  ORIGEN       SVG, PDF, EPS o AI tal como llegó (no se modifica).
+  DESTINO.svg  logos/<id>/<id>--<tipo>-<color>.svg. El id de marca se toma del nombre.
+  --conservar-fondo  No quitar el rectángulo de fondo (logo oficial con placa propia).
+  --tinta COLOR      Crear una variante derivada de una sola tinta (#FFFFFF o #000000).
+                     Solo para logos de una tinta: se niega con degradados, máscaras,
+                     patrones o más de un color (SPEC, sección 7).
+
+Qué hace, siempre en el mismo orden:
+  1. PDF, EPS o AI a SVG (ghostscript y pdftocairo).
+  2. Resuelve los <style> por clases a atributos, quita metadatos de editor, comentarios,
+     <title>, <desc>, atributos data-* y espacios de nombres ajenos.
+  3. Quita el rectángulo de fondo a canvas completo (salvo --conservar-fondo).
+  4. Optimiza con SVGO (scripts/svgo.config.mjs).
+  5. Con --tinta, cambia todos los rellenos y trazos al color pedido y vuelve a optimizar.
+  6. Ajusta el viewBox al dibujo real y quita width y height.
+  7. Prefija todos los ids con el id de la marca y actualiza sus referencias.
+
+No dibuja, no redibuja ni inventa nada: solo limpia lo que ya trae el fichero de origen.
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from comun import (  # noqa: E402
+    NOMBRE_FICHERO, NO_PINTADOS, NS_PERMITIDOS, PRESENTACION, SVG_NS, SVGO_CONFIG,
+    ErrorLogo, caja_dibujo, leer_svg, local, longitud, ns, numeros, parse_css, parse_estilo,
+    rectangulo_fondo, viewbox,
+)
+from lxml import etree  # noqa: E402
+
+TINTAS = {"#FFFFFF", "#000000"}
+
+
+def a_svg(origen: Path, tmp: Path) -> Path:
+    ext = origen.suffix.lower()
+    if ext == ".svg":
+        return origen
+    if ext in (".eps", ".ai", ".ps"):
+        pdf = tmp / "intermedio.pdf"
+        r = subprocess.run(["gs", "-q", "-dNOPAUSE", "-dBATCH", "-dSAFER", "-dEPSCrop",
+                            "-sDEVICE=pdfwrite", f"-sOutputFile={pdf}", str(origen)], capture_output=True)
+        if r.returncode != 0:
+            raise ErrorLogo(f"ghostscript no pudo convertir {origen.name}: {r.stderr.decode(errors='replace')[:200]}")
+        origen, ext = pdf, ".pdf"
+    if ext == ".pdf":
+        svg = tmp / "intermedio.svg"
+        r = subprocess.run(["pdftocairo", "-svg", "-f", "1", "-l", "1", str(origen), str(svg)], capture_output=True)
+        if r.returncode != 0:
+            raise ErrorLogo(f"pdftocairo no pudo convertir {origen.name}: {r.stderr.decode(errors='replace')[:200]}")
+        return svg
+    raise ErrorLogo(f"formato no admitido: {ext}. Admite SVG, PDF, EPS y AI")
+
+
+def limpiar(raiz, origen: str) -> None:
+    # Comentarios e instrucciones de procesado.
+    for el in list(raiz.iter(etree.Comment, etree.ProcessingInstruction)):
+        el.getparent().remove(el)
+
+    # Texto o raster: no se arreglan aquí, se rechazan.
+    for el in raiz.iter():
+        t = local(el.tag)
+        if t in ("image", "text", "foreignObject", "script"):
+            raise ErrorLogo(f"{origen}: contiene <{t}>. No es un vector limpio; busca otra fuente")
+
+    # Estilos por clase a atributos.
+    reglas = []
+    for st in list(raiz.iter(f"{{{SVG_NS}}}style")):
+        reglas += parse_css(st.text or "", origen)
+        st.getparent().remove(st)
+    for el in raiz.iter():
+        if not isinstance(el.tag, str):
+            continue
+        props: dict[str, str] = {}
+        clases = (el.get("class") or "").split()
+        if clases:
+            for clase, p in reglas:
+                if clase in clases:
+                    props.update(p)
+        props.update(parse_estilo(el.get("style")))
+        if "class" in el.attrib:
+            del el.attrib["class"]
+        if "style" in el.attrib:
+            del el.attrib["style"]
+        resto = {}
+        for k, v in props.items():
+            if k in PRESENTACION:
+                el.set(k, v)
+            else:
+                resto[k] = v
+        if resto:
+            el.set("style", ";".join(f"{k}:{v}" for k, v in resto.items()))
+
+    # Metadatos y espacios de nombres de editor.
+    for el in list(raiz.iter()):
+        if not isinstance(el.tag, str):
+            continue
+        if ns(el.tag) not in NS_PERMITIDOS or local(el.tag) in ("metadata", "title", "desc"):
+            el.getparent().remove(el)
+            continue
+        for a in list(el.attrib):
+            if ns(a) not in (None, XLINK, XML) or a.startswith("data-") or a in ("enable-background",):
+                del el.attrib[a]
+    for a in ("id", "version", "x", "y", "xml:space", "baseProfile"):
+        if a in raiz.attrib:
+            del raiz.attrib[a]
+    etree.cleanup_namespaces(raiz)
+
+
+XLINK = "http://www.w3.org/1999/xlink"
+XML = "http://www.w3.org/XML/1998/namespace"
+
+
+def asegurar_viewbox(raiz, origen: str) -> None:
+    if viewbox(raiz) is None:
+        w, h = longitud(raiz.get("width")), longitud(raiz.get("height"))
+        if not (w and h):
+            raise ErrorLogo(f"{origen}: no tiene viewBox ni width/height en píxeles; no sé su tamaño")
+        raiz.set("viewBox", f"0 0 {w:g} {h:g}")
+
+
+def pintura_heredada(el, prop: str) -> str:
+    while el is not None:
+        v = el.get(prop)
+        if v is not None and v.strip() != "inherit":
+            return v.strip().lower()
+        el = el.getparent()
+    return "#000" if prop == "fill" else "none"
+
+
+def recolorear(raiz, tinta: str, origen: str) -> None:
+    for el in raiz.iter():
+        t = local(el.tag)
+        if t in ("linearGradient", "radialGradient", "pattern", "mask", "filter"):
+            raise ErrorLogo(f"{origen}: tiene <{t}>. No es de una tinta; la versión {tinta} hay que buscarla oficial")
+        if el.get("stop-color"):
+            raise ErrorLogo(f"{origen}: tiene degradados. No se deriva")
+    colores = set()
+    for el in raiz.iter():
+        if not isinstance(el.tag, str) or local(el.tag) not in ("path", "rect", "circle", "ellipse", "polygon", "polyline", "line"):
+            continue
+        if any(local(a.tag) in NO_PINTADOS for a in el.iterancestors()):
+            continue
+        for prop in ("fill", "stroke"):
+            v = pintura_heredada(el, prop)
+            if v not in ("none", "transparent"):
+                colores.add(normalizar_color(v))
+    if len(colores) > 1:
+        raise ErrorLogo(f"{origen}: usa {len(colores)} colores ({', '.join(sorted(colores))}). "
+                        "No es de una tinta; la variante hay que buscarla oficial")
+    for el in raiz.iter():
+        if not isinstance(el.tag, str):
+            continue
+        for prop in ("fill", "stroke", "color"):
+            v = el.get(prop)
+            if v is not None and v.strip().lower() not in ("none", "transparent", "inherit"):
+                el.set(prop, tinta)
+    raiz.set("fill", tinta)
+
+
+def normalizar_color(v: str) -> str:
+    v = v.strip().lower()
+    nombres = {"black": "#000000", "white": "#ffffff"}
+    v = nombres.get(v, v)
+    m = re.fullmatch(r"#([0-9a-f])([0-9a-f])([0-9a-f])", v)
+    if m:
+        v = "#" + "".join(c * 2 for c in m.groups())
+    return v
+
+
+def svgo(texto: bytes) -> bytes:
+    r = subprocess.run(["svgo", "--config", str(SVGO_CONFIG), "-i", "-", "-o", "-"], input=texto, capture_output=True)
+    if r.returncode != 0:
+        raise ErrorLogo(f"SVGO falló: {r.stderr.decode(errors='replace')[:300]}")
+    return r.stdout
+
+
+def fmt(v: float) -> str:
+    s = f"{v:.2f}".rstrip("0").rstrip(".")
+    return "0" if s in ("-0", "") else s
+
+
+def ajustar_viewbox(raiz) -> None:
+    import math
+    vb = viewbox(raiz)
+    caja = caja_dibujo(raiz)
+    if caja is None:
+        raise ErrorLogo("el resultado no pinta nada")
+    x, y, w, h = caja
+    tol = max(vb[2], vb[3]) / 1000  # medio píxel de render, en unidades del SVG
+    # Si el viewBox ya está ajustado, no se toca (normalizar dos veces da lo mismo).
+    if all(abs(a - b) <= 2 * tol for a, b in zip((x, y, x + w, y + h), (vb[0], vb[1], vb[0] + vb[2], vb[1] + vb[3]))):
+        nuevo = vb
+    else:
+        x0, y0 = math.floor((x - tol) * 100) / 100, math.floor((y - tol) * 100) / 100
+        x1, y1 = math.ceil((x + w + tol) * 100) / 100, math.ceil((y + h + tol) * 100) / 100
+        nuevo = (x0, y0, x1 - x0, y1 - y0)
+    raiz.set("viewBox", " ".join(fmt(v) for v in nuevo))
+    for a in ("width", "height"):
+        if a in raiz.attrib:
+            del raiz.attrib[a]
+
+
+def prefijar_ids(raiz, marca: str) -> None:
+    mapa = {}
+    for el in raiz.iter():
+        if isinstance(el.tag, str) and el.get("id"):
+            viejo = el.get("id")
+            nuevo = viejo if viejo.startswith(marca + "-") else f"{marca}-{re.sub(r'[^A-Za-z0-9_-]', '_', viejo)}"
+            mapa[viejo] = nuevo
+            el.set("id", nuevo)
+    if not mapa:
+        return
+    for el in raiz.iter():
+        if not isinstance(el.tag, str):
+            continue
+        for a, v in list(el.attrib.items()):
+            if a == "id":
+                continue
+            nv = re.sub(r"url\(\s*['\"]?#([^)'\"]+)['\"]?\s*\)", lambda m: f"url(#{mapa.get(m.group(1), m.group(1))})", v)
+            if local(a) == "href" and nv.startswith("#"):
+                nv = "#" + mapa.get(nv[1:], nv[1:])
+            if nv != v:
+                el.set(a, nv)
+
+
+def normalizar(origen: Path, destino: Path, conservar_fondo: bool = False, tinta: str | None = None) -> dict:
+    m = NOMBRE_FICHERO.match(destino.name)
+    if not m:
+        raise ErrorLogo(f"nombre de destino no válido: {destino.name}. Debe ser <id>--<tipo>-<color>.svg")
+    marca = m.group("id")
+    if destino.parent.name != marca:
+        raise ErrorLogo(f"{destino}: la carpeta debe llamarse como la marca ({marca})")
+    if tinta:
+        tinta = tinta.upper()
+        if tinta not in TINTAS:
+            raise ErrorLogo(f"--tinta solo admite {', '.join(sorted(TINTAS))}")
+        esperado = {"#FFFFFF": "blanco", "#000000": "negro"}[tinta]
+        if m.group("color") != esperado:
+            raise ErrorLogo(f"con --tinta {tinta} el fichero debe acabar en -{esperado}.svg")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        svg_origen = a_svg(origen, Path(tmp))
+        arbol = leer_svg(svg_origen)
+    raiz = arbol.getroot()
+    if local(raiz.tag) != "svg" or ns(raiz.tag) != SVG_NS:
+        raise ErrorLogo(f"{origen}: la raíz no es <svg> con el espacio de nombres SVG")
+    nombre = origen.name
+    limpiar(raiz, nombre)
+    asegurar_viewbox(raiz, nombre)
+
+    fondo_quitado = False
+    fondo = rectangulo_fondo(raiz)
+    if fondo is not None and not conservar_fondo:
+        fondo.getparent().remove(fondo)
+        fondo_quitado = True
+
+    parser = etree.XMLParser(resolve_entities=False, no_network=True)
+    raiz = etree.fromstring(svgo(etree.tostring(raiz)), parser)
+    if tinta:
+        # Después de SVGO, para no contar definiciones que el dibujo no usa.
+        recolorear(raiz, tinta, nombre)
+        raiz = etree.fromstring(svgo(etree.tostring(raiz)), parser)
+    ajustar_viewbox(raiz)
+    prefijar_ids(raiz, marca)
+
+    salida = etree.tostring(raiz, encoding="unicode") + "\n"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(salida, encoding="utf-8")
+    vb = viewbox(raiz)
+    return {
+        "fichero": str(destino),
+        "bytes": len(salida.encode("utf-8")),
+        "proporcion": round(vb[2] / vb[3], 3),
+        "fondo_quitado": fondo_quitado,
+        "fondo_conservado": fondo is not None and conservar_fondo,
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Normaliza un logotipo a SVG maestro de la Logoteca.")
+    ap.add_argument("origen", type=Path)
+    ap.add_argument("destino", type=Path)
+    ap.add_argument("--conservar-fondo", action="store_true")
+    ap.add_argument("--tinta")
+    a = ap.parse_args()
+    try:
+        r = normalizar(a.origen, a.destino, a.conservar_fondo, a.tinta)
+    except ErrorLogo as e:
+        print(f"ERROR {e}", file=sys.stderr)
+        return 1
+    extra = ""
+    if r["fondo_quitado"]:
+        extra = " · rectángulo de fondo quitado"
+    elif r["fondo_conservado"]:
+        extra = " · fondo conservado (placa)"
+    print(f"OK {r['fichero']} · {r['bytes']} bytes · proporción {r['proporcion']}{extra}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

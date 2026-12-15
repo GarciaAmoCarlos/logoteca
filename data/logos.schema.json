@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GarciaAmoCarlos/logoteca/data/logos.schema.json",
+  "title": "Manifiesto de la Logoteca",
+  "description": "Lista de marcas con sus variantes. Ver docs/SPEC.md, sección 3.",
+  "type": "array",
+  "items": { "$ref": "#/$defs/marca" },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Minúsculas, sin acentos, con guiones."
+    },
+    "marca": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "nombre", "alias", "dominio", "matriz", "roles", "sector", "pais", "estado", "variantes", "notas", "actualizado"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "nombre": { "type": "string", "minLength": 1 },
+        "alias": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "dominio": {
+          "type": ["string", "null"],
+          "pattern": "^[a-z0-9.-]+\\.[a-z]{2,}$",
+          "description": "Comprobado o null. Sin https:// ni www."
+        },
+        "matriz": {
+          "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }],
+          "description": "Id de la marca madre directa, o null."
+        },
+        "roles": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["medio", "plataforma", "competidor", "anunciante"] }
+        },
+        "sector": {
+          "description": "Lista cerrada aprobada por Carlos el 15-dic (docs/INVENTARIO.md, sección 8). null si no está comprobado.",
+          "enum": [
+            null,
+            "Grupo de comunicación",
+            "Televisión",
+            "Canal temático y FAST",
+            "Plataforma de vídeo",
+            "Radio y audio",
+            "Prensa y noticias digitales",
+            "Revistas y medios temáticos",
+            "Deporte",
+            "Publicidad y AdTech",
+            "Fabricantes de TV y dispositivos",
+            "Alimentación",
+            "Automoción",
+            "Bebidas",
+            "Belleza e higiene",
+            "Construcción",
+            "Cultura, enseñanza y medios de comunicación",
+            "Deportes y tiempo libre",
+            "Distribución y restauración",
+            "Energía",
+            "Equipos de oficina y comercio",
+            "Finanzas y seguros",
+            "Hogar",
+            "Industrial, material de trabajo y agropecuario",
+            "Limpieza",
+            "Objetos personales",
+            "Salud",
+            "Servicios públicos y privados",
+            "Telecomunicaciones e internet",
+            "Textil y vestimenta",
+            "Transporte, viajes y turismo",
+            "Varios"
+          ]
+        },
+        "pais": {
+          "type": ["string", "null"],
+          "pattern": "^[A-Z]{2}$",
+          "description": "Código ISO 3166-1 alfa-2, o null."
+        },
+        "estado": { "enum": ["pendiente", "revision", "aprobado", "sin_fuente"] },
+        "variantes": { "type": "array", "items": { "$ref": "#/$defs/variante" } },
+        "notas": { "type": "string" },
+        "actualizado": { "type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+      }
+    },
+    "variante": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fichero", "tipo", "color", "fondo", "origen", "fuente", "fuente_url", "proporcion", "bytes"],
+      "properties": {
+        "fichero": {
+          "type": "string",
+          "pattern": "^logos/[a-z0-9-]+/[a-z0-9-]+--(logo|simbolo|wordmark)-(color|blanco|negro)\\.svg$"
+        },
+        "tipo": { "enum": ["logo", "simbolo", "wordmark"] },
+        "color": { "enum": ["color", "blanco", "negro"] },
+        "fondo": {
+          "enum": ["claro", "oscuro", "ambos"],
+          "description": "Fondo para el que sirve. 'ambos' cuando la misma variante se ve bien en claro y en oscuro."
+        },
+        "origen": { "enum": ["oficial", "derivada"] },
+        "fuente": { "enum": ["base_carlos", "web_oficial", "kit_prensa", "wikimedia", "simple_icons", "agregador", "vectorizado"] },
+        "fuente_url": {
+          "type": ["string", "null"],
+          "pattern": "^https://",
+          "description": "Página de donde salió el original. null si no se conoce."
+        },
+        "original": {
+          "type": "string",
+          "pattern": "^inbox/",
+          "description": "Fichero de origen tal cual llegó, dentro de inbox/."
+        },
+        "derivada_de": {
+          "type": "string",
+          "pattern": "^logos/",
+          "description": "Obligatorio si origen es 'derivada': variante oficial de la que sale."
+        },
+        "placa": {
+          "type": "boolean",
+          "description": "true si el logo oficial lleva placa o fondo propio y se conserva."
+        },
+        "proporcion": { "type": "number", "exclusiveMinimum": 0, "description": "Ancho / alto del viewBox." },
+        "bytes": { "type": "integer", "minimum": 1 }
+      },
+      "if": { "properties": { "origen": { "const": "derivada" } } },
+      "then": { "required": ["derivada_de"] }
+    }
+  }
+}
