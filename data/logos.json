@@ -1,5 +1,48 @@
 [
   {
+    "id": "atresmedia",
+    "nombre": "Atresmedia",
+    "alias": [
+      "Atresmedia Corporación"
+    ],
+    "dominio": "atresmedia.com",
+    "matriz": null,
+    "roles": [
+      "medio"
+    ],
+    "sector": "Grupo de comunicación",
+    "pais": "ES",
+    "estado": "revision",
+    "variantes": [
+      {
+        "fichero": "logos/atresmedia/atresmedia--logo-color.svg",
+        "tipo": "logo",
+        "color": "color",
+        "fondo": "claro",
+        "origen": "oficial",
+        "fuente": "wikimedia",
+        "fuente_url": "https://commons.wikimedia.org/wiki/File:Atresmedia.svg",
+        "original": "inbox/atresmedia/Atresmedia-commons.svg",
+        "proporcion": 2.366,
+        "bytes": 2053
+      },
+      {
+        "fichero": "logos/atresmedia/atresmedia--logo-negativo.svg",
+        "tipo": "logo",
+        "color": "negativo",
+        "fondo": "oscuro",
+        "origen": "oficial",
+        "fuente": "web_oficial",
+        "fuente_url": "https://www.atresmedia.com/",
+        "original": "inbox/atresmedia/atresmedia-web-color-oscuro.svg",
+        "proporcion": 2.337,
+        "bytes": 2216
+      }
+    ],
+    "notas": "Color para claro: Atresmedia.svg de Commons (texto oscuro). Negativo para oscuro: el SVG de la web de Atresmedia (texto blanco), servido desde static.antena3.com. En inbox/atresmedia/ queda también la versión de contorno blanco de la web corporativa, que no se usa como variante. Los PNG de la base (color y contornos) quedan como referencia.",
+    "actualizado": "2026-12-15"
+  },
+  {
     "id": "bbc",
     "nombre": "BBC",
     "alias": [
