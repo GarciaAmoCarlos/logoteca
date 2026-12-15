@@ -110,7 +110,7 @@ Columnas:
 | Marca | Carpeta | Seguridad | Fuente | Distintas | Observaciones |
 |---|---|---|---|---|---|
 | 2M (Marruecos) | `2m` | Media | Wikimedia Commons | 3 | color claro=oscuro; Solo el símbolo; falta el texto 2M |
-| Antena 3 | `antena-3` | Alta | Wikimedia Commons | 3 | color claro=oscuro; versión pendiente de decidir |
+| Antena 3 | `antena-3` | Alta | Wikimedia Commons | 3 | color claro=oscuro; versión 2025 elegida |
 | Atreseries | `atreseries` | Alta | Wikimedia Commons | 4 |  |
 | Canal 24 Horas | `canal-24-horas` | Alta | Wikimedia Commons | 4 |  |
 | Canal Extremadura | `canal-extremadura` | Alta | Wikimedia Commons | 3 | color claro=oscuro |
