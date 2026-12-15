@@ -520,6 +520,35 @@
     "actualizado": "2026-12-15"
   },
   {
+    "id": "samsung-tv-plus",
+    "nombre": "Samsung TV Plus",
+    "alias": [],
+    "dominio": null,
+    "matriz": "samsung",
+    "roles": [
+      "plataforma"
+    ],
+    "sector": "Plataforma de vídeo",
+    "pais": null,
+    "estado": "revision",
+    "variantes": [
+      {
+        "fichero": "logos/samsung-tv-plus/samsung-tv-plus--logo-color.svg",
+        "tipo": "logo",
+        "color": "color",
+        "fondo": "claro",
+        "origen": "oficial",
+        "fuente": "wikimedia",
+        "fuente_url": "https://commons.wikimedia.org/wiki/File:Samsung_TV_Plus_logo.svg",
+        "original": "inbox/base-carlos/Logos/zip-oficiales-ctv/CTV/samsung-tv-plus/svg/samsung-tv-plus_color-sobre-claro.svg",
+        "proporcion": 0.904,
+        "bytes": 8117
+      }
+    ],
+    "notas": "El fichero de la base es byte a byte el original de Commons (mismo SHA-1), así que la fuente es Wikimedia. Icono en dos colores y texto negro: no se deriva la versión para oscuro; falta la oficial.",
+    "actualizado": "2026-12-15"
+  },
+  {
     "id": "santalucia",
     "nombre": "Santalucía",
     "alias": [
